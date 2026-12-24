@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tangible Collection - Chesca Studio</title>
+  <link rel="stylesheet" href="https://use.typekit.net/sef1wwn.css">
+  <style>
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: #fffdf9;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #333333;
+    }
+
+    .page-content-wrapper {
+      flex: 1;
+    }
+
+    header {
+      position: relative;
+      background-color: #fffdf9;
+      height: 80px;
+      z-index: 1000;
+    }
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-height: 65px;
+      width: auto;
+    }
+    .header-right {
+      position: absolute;
+      right: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .header-right img {
+      max-height: 20px;
+      width: auto;
+      cursor: pointer;
+    }
+    .header-right a:hover {
+      opacity: 0.5;
+    }
+    nav {
+      position: absolute;
+      left: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+      overflow: visible;
+      z-index: 1001;
+    }
+
+    nav ul {
+      list-style: none;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      overflow: visible;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ff94a8; 
+      font: 1.1em sans-serif;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    } 
+
+    nav ul li.dropdown {
+      position: relative;
+    }
+
+    nav ul.submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #fffdf9;
+      min-width: 180px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      padding: 12px 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      z-index: 9999;
+    }
+
+    nav ul.submenu li a {
+      font: 0.95em sans-serif;
+      color: #ff94a8;
+      padding: 6px 20px;
+      display: block;
+      white-space: nowrap;
+    }
+
+    nav ul.submenu li a:hover {
+      background-color: #ffe5e5;
+      opacity: 1;
+    }
+
+    nav ul li.dropdown:hover ul.submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .heading {
+      background-color: #ffe5e5;
+      width: 100%;
+      padding: 55px 7%;
+      box-sizing: border-box;
+      margin-bottom: 36px;
+    }
+
+    .heading h1 {
+      color: #ff94a8;
+      font-family: "Bebas Kai", sans-serif;
+      font-size: 2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: left;
+      margin: 0;
+      padding: 0;
+      letter-spacing: 1px;
+    }
+
+    .search-bar-inline {
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: width 0.3s ease, opacity 0.3s ease;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    .search-bar-inline.active {
+      width: 180px;
+      opacity: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid #ff94a8;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      outline: none;
+      background-color: #fffdf9;
+      color: #333333;
+      box-sizing: border-box;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 380px;
+      height: 100%;
+      background-color: #fffdf9;
+      box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+      z-index: 2001;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+      box-sizing: border-box;
+    }
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffe5e5;
+    }
+    .cart-header h2 {
+      font-family: "Bebas Kai", sans-serif;
+      color: #ff94a8;
+      font-size: 1.8rem;
+      margin: 0;
+      padding: 0;
+    }
+    .cart-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #ff94a8;
+      cursor: pointer;
+    }
+
+    .cart-body {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+    }
+    .cart-empty-text {
+      color: #777777;
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.95rem;
+    }
+    .cart-item {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #f9f0f2;
+    }
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #ffe5e5;
+    }
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      padding-right: 20px;
+    }
+    .cart-item-title {
+      color: #333333;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .cart-item-price {
+      color: #ff94a8;
+      font-weight: bold;
+      font-size: 0.95rem;
+      font-family: "Bebas Kai", sans-serif;
+    }
+    .cart-item-remove {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+    .cart-item-remove:hover {
+      color: #ff7b93;
+    }
+
+    .cart-footer {
+      padding: 25px;
+      border-top: 1px solid #ffe5e5;
+      background-color: #ffe5e5;
+    }
+    .cart-subtotal {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-family: "Bebas Kai", sans-serif;
+      color: #333333;
+      margin-bottom: 20px;
+    }
+    .cart-checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: #ff94a8;
+      color: #fffdf9;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease;
+    }
+    .cart-checkout-btn:hover {
+      background-color: #ffcdd7;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px 30px; 
+      max-width: 1200px;
+      margin: 0 auto 80px auto;
+      padding: 0 5%;
+    }
+
+    .product-item {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .product-item .img-box {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      background-color: #f7f5f0;
+      position: relative;
+    }
+
+    .product-item img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .product-item:hover img {
+      transform: scale(1.03);
+    }
+
+    /* QUICK-ADD BUTTON STYLING */
+    .quick-add-btn {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background-color: #ffffff;
+      border: 1px solid #f0c2cb;
+      border-radius: 30px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .product-item:hover .quick-add-btn {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .quick-add-btn img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .quick-add-btn span {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ff94a8;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .quick-add-btn:hover {
+      background-color: #ffe5e5;
+      border-color: #ff94a8;
+    }
+
+    .product-title {
+      display: block;
+      margin-top: 14px;
+      font: 1em sans-serif;
+      color: #333333;
+      width: 100%;
+    }
+
+    .product-price {
+      display: block;
+      margin-top: 6px;
+      font: 0.95em sans-serif;
+      color: #ff94a8;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    /* FLYING ITEM ANIMATION */
+    .flying-item {
+      position: fixed;
+      z-index: 9999;
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ff94a8;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      pointer-events: none;
+      transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Cart Icon Badge Styles */
+    .cart-icon-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      background-color: #ff94a8;
+      color: #fffdf9;
+      font-size: 0.7rem;
+      font-weight: bold;
+      height: 18px;
+      min-width: 18px;
+      padding: 0 4px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: scale(0);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cart-badge.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    footer {
+      background-color: #ffe5e5;
+      color: #555555;
+      padding: 40px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .footer-left, .footer-right {
+      flex: 1;
+    }
+
+    .footer-center {
+      flex: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .footer-copy {
+      font: 0.9em sans-serif;
+      color: #777777;
+      margin: 0;
+      text-align: left;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links li a {
+      text-decoration: none;
+      color: #ff94a8;
+      font: 1em sans-serif;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-links li a:hover {
+      opacity: 0.6;
+    }
+
+    .footer-policies-link {
+      font: 0.9em sans-serif;
+      color: #ff94a8;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      display: block;
+      text-align: right;
+    }
+
+    .footer-policies-link:hover {
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-content-wrapper">
+  <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="../shop/resume/index.html">PORTFOLIO</a></li>
+          <li class="dropdown">
+            <a href="products.html">ALL PRODUCTS</a>
+            <ul class="submenu">
+              <li><a href="digital graphic art.html">DIGITAL GRAPHIC ART</a></li>
+              <li><a href="tangible collection.html">TANGIBLE COLLECTION</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <img src="../shop/images/mylogo.png" alt="Logo" class="header-logo">
+
+      <div class="header-right">
+        <div class="search-bar-inline" id="searchBarInline">
+            <input type="text" placeholder="Search..." class="search-input" id="searchInput">
+        </div>
+        <a href="#" id="search-icon"><img src="../shop/images/search_icon.png" alt="search"></a>
+        <div class="cart-icon-wrapper">
+          <a href="#" id="cart-icon"><img src="../shop/images/checkout_icon.png" alt="checkout"></a>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+      </div>
+  </header>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+      </div>
+      <div class="cart-body" id="cartBody">
+          <div class="cart-empty-text" id="cartEmptyText">Your cart is empty.</div>
+      </div>
+      <div class="cart-footer">
+          <div class="cart-subtotal">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">$0.00</span>
+          </div>
+          <a href="checkout.html" class="cart-checkout-btn" id="checkoutBtn">Checkout</a>
+      </div>
+  </div>
+
+  <div class="heading">
+    <h1>TANGIBLE COLLECTION</h1>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <div class="product-item" data-title="Imperial Duel Playing Cards Gold Gilded Edition" data-price="64.99" data-image="../shop/images/card3.png">
+      <div class="img-box">
+        <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards%20Gold%20Gilded%20Edition&price=64.99&image=..%2Fshop%2Fimages%2Fcard3.png"><img src="../shop/images/card3.png" alt="playing card"></a>
+        <button class="quick-add-btn"><img src="../shop/images/add.png" alt="add"><span>Add</span></button>
+      </div>
+      <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards%20Gold%20Gilded%20Edition&price=64.99&image=..%2Fshop%2Fimages%2Fcard3.png" style="text-decoration: none; color: inherit; width: 100%;">
+        <span class="product-title">Imperial Duel Playing Cards Gold Gilded Edition</span>
+        <span class="product-price">$64.99</span>
+      </a>
+    </div>
+
+    <div class="product-item" data-title="Imperial Duel Playing Cards" data-price="44.99" data-image="../shop/images/card3.png">
+      <div class="img-box">
+        <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards&price=44.99&image=..%2Fshop%2Fimages%2Fcard3.png"><img src="../shop/images/card3.png" alt="playing card"></a>
+        <button class="quick-add-btn"><img src="../shop/images/add.png" alt="add"><span>Add</span></button>
+      </div>
+      <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards&price=44.99&image=..%2Fshop%2Fimages%2Fcard3.png" style="text-decoration: none; color: inherit; width: 100%;">
+        <span class="product-title">Imperial Duel Playing Cards</span>
+        <span class="product-price">$44.99</span>
+      </a>
+    </div>
+
+    <div class="product-item" data-title="Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box" data-price="69.99" data-image="../shop/images/card3.png">
+      <div class="img-box">
+        <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards%20Gold%20Gilded%20Edition%20%2B%20Drawer%20Box&price=69.99&image=..%2Fshop%2Fimages%2Fcard3.png"><img src="../shop/images/card3.png" alt="playing card"></a>
+        <button class="quick-add-btn"><img src="../shop/images/add.png" alt="add"><span>Add</span></button>
+      </div>
+      <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards%20Gold%20Gilded%20Edition%20%2B%20Drawer%20Box&price=69.99&image=..%2Fshop%2Fimages%2Fcard3.png" style="text-decoration: none; color: inherit; width: 100%;">
+        <span class="product-title">Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box</span>
+        <span class="product-price">$69.99</span>
+      </a>
+    </div>
+
+    <div class="product-item" data-title="Imperial Duel Playing Cards + Drawer Box" data-price="49.99" data-image="../shop/images/card3.png">
+      <div class="img-box">
+        <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards%20%2B%20Drawer%20Box&price=49.99&image=..%2Fshop%2Fimages%2Fcard3.png"><img src="../shop/images/card3.png" alt="playing card"></a>
+        <button class="quick-add-btn"><img src="../shop/images/add.png" alt="add"><span>Add</span></button>
+      </div>
+      <a href="preview.html?title=Imperial%20Duel%20Playing%20Cards%20%2B%20Drawer%20Box&price=49.99&image=..%2Fshop%2Fimages%2Fcard3.png" style="text-decoration: none; color: inherit; width: 100%;">
+        <span class="product-title">Imperial Duel Playing Cards + Drawer Box</span>
+        <span class="product-price">$49.99</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <p class="footer-copy">&copy; 2026 Chesca Studio. All rights reserved.</p>
+    </div>
+    <div class="footer-center">
+        <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="../shop/resume/index.html">Portfolio</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="../shop/resume/contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="footer-right">
+        <a href="policies.html" class="footer-policies-link">Terms and Policies</a>
+    </div>
+</footer>
+
+<script>
+  // Product-to-URL mapping dictionary for direct search redirection
+  const productPages = {
+      "analogous, kinetic color analogous": "analogous.html",
+      "chef alien": "chef alien.html",
+      "complementary, kinetic color complementary": "complementary.html",
+      "digital art": "digital art.html",
+      "illustration": "Illustration.html",
+      "imperial dual": "imperial dual.html",
+      "kinetic color": "kinetic color.html",
+      "monochromatic, kinetic color monochromatic": "monochromatic.html",
+      "palm tree": "palm tree.html",
+      "photo manipulation": "photo manipulation.html",
+      "royal model": "royal model.html",
+      "starlit meadow": "starlit meadow.html",
+      "summer poster": "summer poster.html",
+      "triadic, kinetic color triadic": "triadic.html",
+      "hunter": "hunter.html",
+      "killua": "killua.html",
+      "last voyage": "last voyage.html",
+      "leviathan": "leviathan.html",
+      "moonlight dance": "moonlight dance.html"
+  };
+
+  const searchIcon = document.getElementById('search-icon');
+  const searchBarInline = document.getElementById('searchBarInline');
+  const searchInput = document.getElementById('searchInput');
+
+  searchIcon.addEventListener('click', function(e) {
+      e.preventDefault();
+      searchBarInline.classList.toggle('active');
+      if (searchBarInline.classList.contains('active')) {
+          searchInput.focus();
+      }
+  });
+
+  document.addEventListener('click', function(e) {
+      if (!searchBarInline.contains(e.target) && !searchIcon.contains(e.target)) {
+          searchBarInline.classList.remove('active');
+      }
+  });
+
+  // Redirect user to the individual product page on pressing Enter
+  searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+          const query = this.value.toLowerCase().trim();
+          const matchedKey = Object.keys(productPages).find(key => key.includes(query));
+          
+          if (matchedKey) {
+              window.location.href = productPages[matchedKey];
+          } else if (query !== '') {
+              alert('Product not found. Try searching for "Kinetic Color", "Chef Alien", "Hunter", etc.');
+          }
+      }
+  });
+
+  const cartIcon = document.getElementById('cart-icon');
+  const cartSidebar = document.getElementById('cartSidebar');
+  const cartOverlay = document.getElementById('cartOverlay');
+  const cartCloseBtn = document.getElementById('cartCloseBtn');
+
+  cartIcon.addEventListener('click', function(e) {
+      e.preventDefault();
+      cartSidebar.classList.add('active');
+      cartOverlay.classList.add('active');
+  });
+
+  cartCloseBtn.addEventListener('click', function() {
+      cartSidebar.classList.remove('active');
+      cartOverlay.classList.remove('active');
+  });
+
+  cartOverlay.addEventListener('click', function() {
+      cartSidebar.classList.remove('active');
+      cartOverlay.classList.remove('active');
+  });
+
+  // CART STATE & DYNAMIC CHECKOUT LINK (Using localStorage for cross-page persistence)
+  let cartItemsList = JSON.parse(localStorage.getItem('chesca_cart')) || [];
+  let cartTotal = cartItemsList.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+
+  // Initialize cart DOM on page load
+  function initCartUI() {
+      updateCartBadge();
+      document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+      
+      const cartBody = document.getElementById('cartBody');
+      const emptyText = document.getElementById('cartEmptyText');
+      
+      if (cartItemsList.length > 0 && emptyText) {
+          emptyText.remove();
+      }
+
+      cartItemsList.forEach((item, index) => {
+          const newCartItem = document.createElement('div');
+          newCartItem.className = 'cart-item';
+          newCartItem.innerHTML = `
+              <img src="${item.image}" alt="${item.title}">
+              <div class="cart-item-details">
+                  <span class="cart-item-title">${item.title}</span>
+                  <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+              </div>
+              <button class="cart-item-remove" data-title="${item.title}" data-price="${item.price}">&times;</button>
+          `;
+
+          newCartItem.querySelector('.cart-item-remove').addEventListener('click', function() {
+              const itemTitle = this.getAttribute('data-title');
+              const itemPrice = parseFloat(this.getAttribute('data-price'));
+              
+              cartTotal -= itemPrice;
+              if (cartTotal < 0) cartTotal = 0;
+              document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+              
+              const itemIndex = cartItemsList.findIndex(i => i.title === itemTitle);
+              if (itemIndex > -1) {
+                  cartItemsList.splice(itemIndex, 1);
+              }
+              
+              localStorage.setItem('chesca_cart', JSON.stringify(cartItemsList));
+              updateCartBadge();
+              newCartItem.remove();
+
+              if (cartBody.children.length === 0) {
+                  const emptyMsg = document.createElement('div');
+                  emptyMsg.className = 'cart-empty-text';
+                  emptyMsg.id = 'cartEmptyText';
+                  emptyMsg.textContent = 'Your cart is empty.';
+                  cartBody.appendChild(emptyMsg);
+              }
+          });
+
+          cartBody.appendChild(newCartItem);
+      });
+  }
+
+  // Run initialization on load
+  initCartUI();
+
+  function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      const totalCount = cartItemsList.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      
+      badge.textContent = totalCount;
+      if (totalCount > 0) {
+          badge.classList.add('active');
+      } else {
+          badge.classList.remove('active');
+      }
+  }
+
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  checkoutBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (cartItemsList.length === 0) {
+          alert('Your cart is empty.');
+          return;
+      }
+      const cartJson = encodeURIComponent(JSON.stringify(cartItemsList));
+      const stripeLinks = {
+    "Imperial Duel Playing Cards Gold Gilded Edition": "https://buy.stripe.com/3cIfZac0y0Wv9UUblO3ks0n",
+    "Imperial Duel Playing Cards": "https://buy.stripe.com/9B69AM7KifRp0kk1Le3ks0o",
+    "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": "https://buy.stripe.com/5kQcMY6GegVt2ss61u3ks0p",
+    "Imperial Duel Playing Cards + Drawer Box": "https://buy.stripe.com/eVq7sE5Ca5cLeba61u3ks0q"
+};
+
+const fallbackStripeLink = "https://buy.stripe.com/6oU5kw5CabB9aYY4Xq3ks00";
+const CHECKOUT_ENDPOINT = "https://chesca-checkout.chesca-4saint.workers.dev";
+const STRIPE_PRICE_IDS = {
+    "Imperial Duel Playing Cards Gold Gilded Edition": "price_1Upaig3jtH9qPboekdZguslA",
+    "Imperial Duel Playing Cards": "price_1UpanO3jtH9qPboeud18XKsb",
+    "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": "price_1UpapH3jtH9qPboedOse7Os2",
+    "Imperial Duel Playing Cards + Drawer Box": "price_1Upar33jtH9qPboedlzbTC6B"
+};
+
+const checkoutBtn = document.getElementById('checkoutBtn');
+checkoutBtn.addEventListener('click', async function(e) {
+    e.preventDefault();
+
+    if (cartItemsList.length === 0) {
+        alert('Your cart is empty.');
+        return;
+    }
+
+    if (cartItemsList.length === 1) {
+        const onlyItem = cartItemsList[0];
+        window.location.href = stripeLinks[onlyItem.title] || fallbackStripeLink;
+        return;
+    }
+
+    const grouped = new Map();
+    for (const item of cartItemsList) {
+        const qty = Number(item.quantity) || 1;
+        grouped.set(item.title, (grouped.get(item.title) || 0) + qty);
+    }
+
+    const items = [];
+    for (const [title, quantity] of grouped.entries()) {
+        const priceId = STRIPE_PRICE_IDS[title];
+        if (!priceId) {
+            alert(`Missing Stripe Price ID for "${title}".`);
+            return;
+        }
+        items.push({ priceId, quantity });
+    }
+
+    const btn = this;
+    const originalHtml = btn.innerHTML;
+    btn.textContent = 'Redirecting...';
+
+    try {
+        const res = await fetch(CHECKOUT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.url) throw new Error(data.error || 'Checkout failed');
+        window.location.href = data.url;
+    } catch (err) {
+        alert(err.message);
+        btn.innerHTML = originalHtml;
+    }
+});
+  });
+
+  const quickAddBtns = document.querySelectorAll('.quick-add-btn');
+  quickAddBtns.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const productItem = this.closest('.product-item');
+          const title = productItem.getAttribute('data-title');
+          const price = parseFloat(productItem.getAttribute('data-price'));
+          const image = productItem.getAttribute('data-image');
+
+          cartItemsList.push({ title, price, image });
+          localStorage.setItem('chesca_cart', JSON.stringify(cartItemsList));
+          updateCartBadge();
+
+          // FLYING ITEM ANIMATION
+          const imgRect = this.closest('.img-box').querySelector('img').getBoundingClientRect();
+          const cartRect = cartIcon.getBoundingClientRect();
+
+          const flyer = document.createElement('img');
+          flyer.src = image;
+          flyer.className = 'flying-item';
+          flyer.style.left = imgRect.left + 'px';
+          flyer.style.top = imgRect.top + 'px';
+          document.body.appendChild(flyer);
+
+          flyer.getBoundingClientRect();
+
+          flyer.style.left = cartRect.left + 'px';
+          flyer.style.top = cartRect.top + 'px';
+          flyer.style.transform = 'scale(0.2)';
+          flyer.style.opacity = '0.5';
+
+          setTimeout(() => {
+              flyer.remove();
+          }, 800);
+
+          // UPDATE CART CONTENT
+          cartTotal += price;
+          document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+
+          const cartBody = document.getElementById('cartBody');
+          const emptyText = document.getElementById('cartEmptyText');
+          if (emptyText) {
+              emptyText.remove();
+          }
+
+          const newCartItem = document.createElement('div');
+          newCartItem.className = 'cart-item';
+          newCartItem.innerHTML = `
+              <img src="${image}" alt="${title}">
+              <div class="cart-item-details">
+                  <span class="cart-item-title">${title}</span>
+                  <span class="cart-item-price">$${price.toFixed(2)}</span>
+              </div>
+              <button class="cart-item-remove" data-title="${title}" data-price="${price}">&times;</button>
+          `;
+
+          newCartItem.querySelector('.cart-item-remove').addEventListener('click', function() {
+              const itemTitle = this.getAttribute('data-title');
+              const itemPrice = parseFloat(this.getAttribute('data-price'));
+              
+              cartTotal -= itemPrice;
+              if (cartTotal < 0) cartTotal = 0;
+              document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+              
+              const index = cartItemsList.findIndex(i => i.title === itemTitle);
+              if (index > -1) {
+                  cartItemsList.splice(index, 1);
+              }
+              localStorage.setItem('chesca_cart', JSON.stringify(cartItemsList));
+              updateCartBadge();
+
+              newCartItem.remove();
+
+              if (cartBody.children.length === 0) {
+                  const emptyMsg = document.createElement('div');
+                  emptyMsg.className = 'cart-empty-text';
+                  emptyMsg.id = 'cartEmptyText';
+                  emptyMsg.textContent = 'Your cart is empty.';
+                  cartBody.appendChild(emptyMsg);
+              }
+          });
+
+          cartBody.appendChild(newCartItem);
+
+          setTimeout(() => {
+              cartSidebar.classList.add('active');
+              cartOverlay.classList.add('active');
+          }, 700);
+      });
+  });
+</script>
+</body>
+</html>

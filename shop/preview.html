@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview - Chesca Studio</title>
+  <link rel="stylesheet" href="https://use.typekit.net/sef1wwn.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fffdf9;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #333333;
+    }
+
+    header {
+      position: relative;
+      background-color: #fffdf9;
+      height: 80px;
+      z-index: 1000;
+    }
+
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-height: 65px;
+      width: auto;
+    }
+
+    .header-right {
+      position: absolute;
+      right: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .header-right img {
+      max-height: 20px;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .header-right a:hover {
+      opacity: 0.5;
+    }
+
+    nav {
+      position: absolute;
+      left: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+      overflow: visible;
+      z-index: 1001;
+    }
+
+    nav ul {
+      list-style: none;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      overflow: visible;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ff94a8;
+      font: 1.1em sans-serif;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+    nav ul li.dropdown {
+      position: relative;
+    }
+
+    nav ul.submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #fffdf9;
+      min-width: 180px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      padding: 12px 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      z-index: 9999;
+    }
+
+    nav ul.submenu li a {
+      font: 0.95em sans-serif;
+      color: #ff94a8;
+      padding: 6px 20px;
+      display: block;
+      white-space: nowrap;
+    }
+
+    nav ul.submenu li a:hover {
+      background-color: #ffe5e5;
+      opacity: 1;
+    }
+
+    nav ul li.dropdown:hover ul.submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .search-bar-inline {
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: width 0.3s ease, opacity 0.3s ease;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    .search-bar-inline.active {
+      width: 180px;
+      opacity: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid #ff94a8;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      outline: none;
+      background-color: #fffdf9;
+      color: #333333;
+      box-sizing: border-box;
+    }
+
+    .product-main-container {
+      display: flex;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 5%;
+      gap: 60px;
+    }
+
+    .product-image-column {
+      flex: 1.1;
+    }
+
+    .product-main-img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    .product-details-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-title-main {
+      font-family: "Bebas Kai", sans-serif;
+      color: #ff94a8;
+      font-size: 2.5rem;
+      margin: 0 0 10px 0;
+      letter-spacing: 1px;
+    }
+
+    .product-price-main {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 8px;
+    }
+
+    .product-rating-under-price {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e2c0c7;
+      font-size: 0.85rem;
+      color: #777777;
+    }
+
+    .product-rating-stars {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .product-reviews-summary {
+      display: none;
+    }
+
+    .purchase-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .add-to-cart-btn {
+      flex: 1;
+      height: 48px;
+      background-color: #ff94a8;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: #ff7b93;
+    }
+
+    .order-now-btn {
+      width: 100%;
+      height: 48px;
+      background-color: #333333;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .order-now-btn:hover {
+      background-color: #555555;
+    }
+
+    .product-description {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #444444;
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    .product-specs-heading {
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #222222;
+    }
+
+    .product-specs-list {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 0 0 25px 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #555555;
+    }
+
+    .related-section {
+      background-color: #ffe5e5;
+      padding: 60px 7%;
+      margin-top: 80px;
+    }
+
+    .related-title {
+      font-family: "Bebas Kai", sans-serif;
+      color: #ff94a8;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .related-item {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .related-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #ffffff;
+      border: 1px solid #f0c2cb;
+    }
+
+    .related-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .related-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .related-item-title {
+      font-size: 0.95rem;
+      color: #333333;
+      margin-top: 10px;
+    }
+
+    .related-item-price {
+      font-size: 0.9rem;
+      color: #ff94a8;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .reviews-container {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 5%;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #ffe5e5;
+      color: #555555;
+      padding: 40px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 80px;
+      box-sizing: border-box;
+      border-top: 1px solid #f2e6e6;
+    }
+
+    .footer-left, .footer-right {
+      flex: 1;
+    }
+
+    .footer-center {
+      flex: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .footer-copy {
+      font: 0.9em sans-serif;
+      color: #777777;
+      margin: 0;
+      text-align: left;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links li a {
+      text-decoration: none;
+      color: #ff94a8;
+      font: 1em sans-serif;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-links li a:hover {
+      opacity: 0.6;
+    }
+
+    .footer-policies-link {
+      font: 0.9em sans-serif;
+      color: #ff94a8;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      display: block;
+      text-align: right;
+    }
+
+    .footer-policies-link:hover {
+      opacity: 0.6;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 380px;
+      height: 100%;
+      background-color: #fffdf9;
+      box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+      z-index: 2001;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+      box-sizing: border-box;
+    }
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffe5e5;
+    }
+    .cart-header h2 {
+      font-family: "Bebas Kai", sans-serif;
+      color: #ff94a8;
+      font-size: 1.8rem;
+      margin: 0;
+      padding: 0;
+    }
+    .cart-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #ff94a8;
+      cursor: pointer;
+    }
+
+    .cart-body {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #ffe5e5;
+    }
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cart-item-title {
+      color: #333333;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .cart-item-price {
+      color: #ff94a8;
+      font-weight: bold;
+      font-size: 0.95rem;
+      font-family: "Bebas Kai", sans-serif;
+    }
+    .cart-footer {
+      padding: 25px;
+      border-top: 1px solid #ffe5e5;
+      background-color: #ffe5e5;
+    }
+    .cart-subtotal {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-family: "Bebas Kai", sans-serif;
+      color: #333333;
+      margin-bottom: 20px;
+    }
+    .cart-checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background-color: #ff94a8;
+      color: #fffdf9;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease;
+    }
+    .cart-checkout-btn:hover {
+      background-color: #ffcdd7;
+    }
+
+    .flying-item {
+      position: fixed;
+      z-index: 9999;
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ff94a8;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .cart-icon-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cart-icon-wrapper.cart-bounce {
+      animation: cartBounce 0.35s ease;
+    }
+
+    @keyframes cartBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      background-color: #ff94a8;
+      color: #fffdf9;
+      font-size: 0.7rem;
+      font-weight: bold;
+      height: 18px;
+      min-width: 18px;
+      padding: 0 4px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: scale(0);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .cart-badge.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .reviews-container {
+      text-align: left !important;
+    }
+
+    .rv-widget {
+      text-align: left;
+    }
+
+    .rv-aggregate {
+      justify-content: flex-start !important;
+    }
+
+    .rv-aggregate-score {
+      text-align: left !important;
+    }
+
+    .rv-aggregate-stars {
+      justify-content: flex-start !important;
+    }
+    .rv-header {
+      text-align: center !important;
+    }
+
+    .rv-aggregate {
+      justify-content: center !important;
+    }
+
+    .rv-aggregate-score {
+      text-align: center !important;
+    }
+
+    .rv-aggregate-stars {
+      justify-content: center !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="../shop/resume/index.html">PORTFOLIO</a></li>
+        <li class="dropdown">
+          <a href="products.html">ALL PRODUCTS</a>
+          <ul class="submenu">
+            <li><a href="digital graphic art.html">DIGITAL GRAPHIC ART</a></li>
+            <li><a href="tangible collection.html">TANGIBLE COLLECTION</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <img src="../shop/images/mylogo.png" alt="Logo" class="header-logo">
+
+    <div class="header-right">
+      <div class="search-bar-inline" id="searchBarInline">
+          <input type="text" placeholder="Search..." class="search-input" id="searchInput">
+      </div>
+      <a href="#" id="search-icon"><img src="../shop/images/search_icon.png" alt="search"></a>
+      <div class="cart-icon-wrapper" id="cartIconWrapper">
+        <a href="#" id="cart-icon"><img src="../shop/images/checkout_icon.png" alt="checkout"></a>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+    </div>
+</header>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+        <div class="cart-empty-text" id="cartEmptyText">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+        </div>
+        <a href="https://buy.stripe.com/6oU5kw5CabB9aYY4Xq3ks00" class="cart-checkout-btn" id="checkoutBtn">Checkout</a>
+    </div>
+</div>
+
+<div class="product-main-container">
+  <div class="product-image-column">
+    <img src="../shop/images/Color Theory_Analogous color.png" alt="Kinetic Color Analogous" class="product-main-img">
+  </div>
+
+  <div class="product-details-column">
+    <h1 class="product-title-main" id="productTitle">Kinetic Color Analogous</h1>
+    <div class="product-price-main" id="productPrice">$12.00</div>
+    <div class="product-rating-under-price" id="productRatingUnderPrice">
+      <div class="product-rating-stars" id="productRatingStars"></div>
+      <span id="productRatingText">No reviews</span>
+    </div>
+    <div class="product-reviews-summary">No reviews</div>
+
+    <div class="purchase-row">
+      <button class="add-to-cart-btn" id="addToCartBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        Add to cart
+      </button>
+    </div>
+
+    <a href="https://buy.stripe.com/6oU5kw5CabB9aYY4Xq3ks00" class="order-now-btn" id="orderNowBtn">Order now</a>
+
+    <div class="product-description" id="productDescription">
+      Kinetic Color Analogous is a vibrant, retro-inspired poster design featuring harmonious analogous color waves, playful confetti sprinkle accents, and an iconic quote by Wassily Kandinsky. Centered on the idea that color holds its own expressive energy, this piece blends bold typography with smooth, neighboring color transitions to bring a fun, creative aesthetic to any digital space.
+    </div>
+
+    <div class="product-specs-heading" id="specsHeading">What's Included</div>
+    <ul class="product-specs-list" id="specsList">
+      <li>1 High-Resolution File PNG</li>
+      <li>Instant Digital Download</li>
+      <li>No physical product will be shipped</li>
+    </ul>
+
+    <div class="product-specs-heading" id="secondaryHeading">Perfect For</div>
+    <ul class="product-specs-list" id="secondaryList" style="margin-bottom: 0;">
+      <li>Graphic design & art inspiration displays</li>
+      <li>Studio, office, or desktop wallpapers</li>
+      <li>Creative wall art prints & digital frames</li>
+      <li>Personal art display</li>
+    </ul>
+
+    <div style="font-size: 0.8rem; color: #777777; margin-top: 25px; border-top: 1px solid #f2e6e6; padding-top: 15px;" id="licenseText">
+      • Personal use only. Commercial use, resale, or redistribution of this digital file is strictly prohibited.
+    </div>
+  </div>
+</div>
+
+<div class="related-section">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="related-title">You may also like</div>
+    <div class="related-grid" id="relatedGrid"></div>
+  </div>
+</div>
+
+<!-- Customer Reviews Showcase Widget Container -->
+<div class="reviews-container">
+  <div id="snf-reviews-showcase"></div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a id="standaloneReviewBtn" href="#" style="display: inline-block; padding: 10px 24px; background-color: #ff94a8; color: #fff; text-decoration: none; border-radius: 12px; font-weight: 500; font-size: 0.88rem; font-family: 'Segoe UI', Tahoma, sans-serif; transition: opacity 0.15s;">Write a Review</a>
+  </div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <p class="footer-copy">&copy; 2026 Chesca Studio. All rights reserved.</p>
+    </div>
+    <div class="footer-center">
+        <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="../shop/resume/index.html">Portfolio</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="../shop/resume/contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="footer-right">
+        <a href="policies.html" class="footer-policies-link">Terms and Policies</a>
+    </div>
+</footer>
+
+<script>
+  const productPages = {
+      "analogous, kinetic color analogous": "analogous.html",
+      "chef alien": "chef alien.html",
+      "complementary, kinetic color complementary": "complementary.html",
+      "digital art": "digital art.html",
+      "illustration": "Illustration.html",
+      "imperial dual": "imperial dual.html",
+      "kinetic color": "kinetic color.html",
+      "monochromatic, kinetic color monochromatic": "monochromatic.html",
+      "palm tree": "palm tree.html",
+      "photo manipulation": "photo manipulation.html",
+      "royal model": "royal model.html",
+      "starlit meadow": "starlit meadow.html",
+      "summer poster": "summer poster.html",
+      "triadic, kinetic color triadic": "triadic.html",
+      "hunter": "hunter.html",
+      "killua": "killua.html",
+      "last voyage": "last voyage.html",
+      "leviathan": "leviathan.html",
+      "moonlight dance": "moonlight dance.html"
+  };
+
+  const searchIcon = document.getElementById('search-icon');
+  const searchBarInline = document.getElementById('searchBarInline');
+  const searchInput = document.getElementById('searchInput');
+
+  searchIcon.addEventListener('click', function(e) {
+      e.preventDefault();
+      searchBarInline.classList.toggle('active');
+      if (searchBarInline.classList.contains('active')) {
+          searchInput.focus();
+      }
+  });
+
+  document.addEventListener('click', function(e) {
+      if (!searchBarInline.contains(e.target) && !searchIcon.contains(e.target)) {
+          searchBarInline.classList.remove('active');
+      }
+  });
+
+  searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+          const query = this.value.toLowerCase().trim();
+          const matchedKey = Object.keys(productPages).find(key => key.includes(query));
+
+          if (matchedKey) {
+              window.location.href = productPages[matchedKey];
+          } else if (query !== '') {
+              alert('Product not found. Try searching for "Kinetic Color", "Chef Alien", "Palm Tree", etc.');
+          }
+      }
+  });
+
+const urlParams = new URLSearchParams(window.location.search);
+const pTitle = urlParams.get('title') || 'Kinetic Color Analogous';
+const pPrice = parseFloat(urlParams.get('price') || '12.00');
+const pImage = urlParams.get('image') || '../shop/images/Color Theory_Analogous color.png';
+
+// --- STRIPE LINK MAPPING (SINGLE-ITEM PAYMENT LINKS) ---
+const stripeLinks = {
+    "Palm Tree": "https://buy.stripe.com/aFa3co6Ge34D0kkcpS3ks0e",
+    "Chef Alien": "https://buy.stripe.com/bJe4gs3u28oXgji1Le3ks0f",
+    "Kinetic Color Analogous": "https://buy.stripe.com/5kQeV69SqcFd8QQ3Tm3ks0d",
+    "Kinetic Color Monochromatic": "https://buy.stripe.com/9B6aEQ2pY6gPd763Tm3ks0b",
+    "Kinetic Color": "https://buy.stripe.com/5kQdR2fcK0Wvd76fC43ks0c",
+    "Kinetic Color Triadic": "https://buy.stripe.com/eVqeV6d4CdJhd76fC43ks0a",
+    "Kinetic Color Complementary": "https://buy.stripe.com/dRmbIUc0yeNl5EEcpS3ks09",
+    "Moonlight Dance": "https://buy.stripe.com/aFaaEQggO34D8QQblO3ks08",
+    "Starlit Meadow": "https://buy.stripe.com/6oUfZa3u2dJhebablO3ks0g",
+    "Hunter": "https://buy.stripe.com/bJe8wId4Cax50kkahK3ks0h",
+    "Royal Model": "https://buy.stripe.com/eVq9AM9SqdJh9UU61u3ks0i",
+    "Summer Poster": "https://buy.stripe.com/14A7sE9SqeNlgjiey03ks0j",
+    "Killua": "https://buy.stripe.com/cNi28kaWu6gPd76cpS3ks0k",
+    "Last Voyage": "https://buy.stripe.com/eVq00c5CadJh7MMblO3ks0l",
+    "Wrath Of The Leviathan": "https://buy.stripe.com/bJefZac0y8oX6IIcpS3ks0m",
+    "Imperial Duel Playing Cards Gold Gilded Edition": "https://buy.stripe.com/3cIfZac0y0Wv9UUblO3ks0n",
+    "Imperial Duel Playing Cards": "https://buy.stripe.com/9B69AM7KifRp0kk1Le3ks0o",
+    "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": "https://buy.stripe.com/5kQcMY6GegVt2ss61u3ks0p",
+    "Imperial Duel Playing Cards + Drawer Box": "https://buy.stripe.com/eVq7sE5Ca5cLeba61u3ks0q"
+};
+
+const fallbackStripeLink = "https://buy.stripe.com/6oU5kw5CabB9aYY4Xq3ks00";
+
+// --- STRIPE MULTI-ITEM CHECKOUT SESSION CONFIG ---
+const CHECKOUT_ENDPOINT = "https://chesca-checkout.chesca-4saint.workers.dev";
+const STRIPE_PRICE_IDS = {
+    "Palm Tree": "price_1UYbY73jtH9qPboeh2frpoR0",
+    "Chef Alien": "price_1UYFkk3jtH9qPboehephv6fn",
+    "Kinetic Color Analogous": "price_1UYc3x3jtH9qPboe8XmAMJbt",
+    "Kinetic Color Monochromatic": "price_1UYcQ13jtH9qPboegOplUKeo",
+    "Kinetic Color": "price_1UYbzB3jtH9qPboeho5x6oS0",
+    "Kinetic Color Triadic": "price_1UYc313jtH9qPboeHF1rUEPN",
+    "Kinetic Color Complementary": "price_1UYbw93jtH9qPboetnzRBBnd",
+    "Moonlight Dance": "price_1UpYbo3jtH9qPboeMvvzENl2",
+    "Starlit Meadow": "price_1UpZlb3jtH9qPboewnz25m4i",
+    "Hunter": "price_1UpZqR3jtH9qPboeRTjQvEBq",
+    "Royal Model": "price_1Upa0F3jtH9qPboeG7V66GmX",
+    "Summer Poster": "price_1UpaA23jtH9qPboerVVHO9cz",
+    "Killua": "price_1UpaCt3jtH9qPboe2eKPB37K",
+    "Last Voyage": "price_1UpaMf3jtH9qPboey1SnXFbg",
+    "Wrath Of The Leviathan": "price_1Upaaf3jtH9qPboewtjypsUe",
+    "Imperial Duel Playing Cards Gold Gilded Edition": "price_1Upaig3jtH9qPboekdZguslA",
+    "Imperial Duel Playing Cards": "price_1UpanO3jtH9qPboeud18XKsb",
+    "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": "price_1UpapH3jtH9qPboedOse7Os2",
+    "Imperial Duel Playing Cards + Drawer Box": "price_1Upar33jtH9qPboedlzbTC6B"
+};
+
+const activeStripeLink = stripeLinks[pTitle] || fallbackStripeLink;
+document.getElementById('orderNowBtn').href = activeStripeLink;
+
+document.getElementById('checkoutBtn').addEventListener('click', async function(e) {
+    e.preventDefault();
+
+    if (cartItemsList.length === 0) {
+        alert('Your cart is empty.');
+        return;
+    }
+
+    if (cartItemsList.length === 1) {
+        const onlyItem = cartItemsList[0];
+        window.location.href = stripeLinks[onlyItem.title] || fallbackStripeLink;
+        return;
+    }
+
+    const grouped = new Map();
+    for (const item of cartItemsList) {
+        const qty = Number(item.quantity) || 1;
+        grouped.set(item.title, (grouped.get(item.title) || 0) + qty);
+    }
+
+    const items = [];
+    for (const [title, quantity] of grouped.entries()) {
+        const priceId = STRIPE_PRICE_IDS[title];
+        if (!priceId || priceId === "price_...") {
+            alert(`Missing Stripe Price ID for "${title}".`);
+            return;
+        }
+        items.push({ priceId, quantity });
+    }
+
+    const btn = this;
+    const originalText = btn.textContent;
+    btn.textContent = "Redirecting...";
+
+    try {
+        const res = await fetch(CHECKOUT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.url) throw new Error(data.error || "Checkout failed");
+        window.location.href = data.url;
+    } catch (err) {
+        alert(err.message);
+        btn.textContent = originalText;
+    }
+});
+
+sessionStorage.setItem('currentProductImage', pImage);
+sessionStorage.setItem('currentProductPrice', pPrice.toFixed(2));
+
+document.getElementById('productTitle').textContent = pTitle;
+document.getElementById('productPrice').textContent = '$' + pPrice.toFixed(2);
+document.querySelector('.product-main-img').src = pImage;
+document.querySelector('.product-main-img').alt = pTitle;
+document.title = pTitle + ' - Chesca Studio';
+
+document.getElementById('standaloneReviewBtn').href = `review.html?product=${encodeURIComponent(pTitle)}`;
+
+const productDescriptions = {
+  "Imperial Duel Playing Cards Gold Gilded Edition": {
+    desc: "Step into royalty with the Imperial Duel Playing Cards - Gold Gilded Edition. Designed for collectors, cardists, and tabletop enthusiasts, this deck blends custom anime-inspired court illustrations with luxurious metallic detailing.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 Deck of Imperial Duel Playing Cards (Gold Gilded Edges)</li><li>Custom Tuck Box with Foil Accents</li><li>Standard 52-card deck + Jokers</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Cardistry & magic performances</li><li>Luxury board game nights & collection displays</li><li>Gift for card game enthusiasts</li>",
+    license: "• Physical product shipped directly via our print-on-demand fulfillment partner."
+  },
+  "Imperial Duel Playing Cards": {
+    desc: "Step into royalty with the Imperial Duel Playing Cards - Standard Edition. Designed for cardists, tabletop players, and anime art collectors, this deck combines custom original character illustrations with a high-quality tactile finish.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 Standard Deck of Imperial Duel Playing Cards</li><li>Custom Illustrated Tuck Box</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Casual & competitive card games</li><li>Tabletop gaming collections</li>",
+    license: "• Physical product shipped directly via our print-on-demand fulfillment partner."
+  },
+  "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": {
+    desc: "Step into royalty with the ultimate collector’s showcase: the Imperial Duel Playing Cards - Gold Gilded Collector's Edition. Crafted for fine art collectors, cardists, and tabletop enthusiasts, this edition combines stunning anime-inspired court illustrations with luxurious metallic detailing and custom rigid drawer packaging.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 Gold Gilded Edition Deck</li><li>1 Custom Drawer Presentation Box</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Premium display & collector showcases</li><li>Special gift presentations</li>",
+    license: "• Physical product shipped directly via our print-on-demand fulfillment partner."
+  },
+  "Imperial Duel Playing Cards + Drawer Box": {
+    desc: "Experience the premium presentation of the Imperial Duel Playing Cards - Collector’s Drawer Box Edition. Designed for cardists, tabletop players, and anime art collectors, this edition pairs custom original character art with specialized slide-out drawer packaging.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 Standard Deck of Imperial Duel Playing Cards</li><li>1 Custom Drawer Presentation Box</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Secure storage & elegant shelf display</li><li>Tabletop gamers & collectors</li>",
+    license: "• Physical product shipped directly via our print-on-demand fulfillment partner."
+  },
+  "Chef Alien": {
+    desc: "Chef Alien is an adorable digital illustration featuring a cute teal alien chef hugging a warm planet mug in a cozy kitchen setting. Bright, cheerful, and full of charm, this cozy sci-fi piece is perfect for café aesthetics, kitchen décor, digital wallpaper collections, or coffee lovers.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Ideal For",
+    secondaryList: "<li>Kitchen & dining room art</li><li>Sticker printing & apparel</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Kinetic Color": {
+    desc: "Kinetic Color is a vibrant, retro-inspired poster design featuring playful color waves, confetti sprinkle accents, and an iconic quote by Wassily Kandinsky. Centered on the idea that color holds its own expressive energy, this piece blends bold typography with lively chromatic patterns to bring a fun, creative aesthetic to any digital space.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Ideal For",
+    secondaryList: "<li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Kinetic Color Analogous": {
+    desc: "Kinetic Color Analogous is a vibrant, retro-inspired poster design featuring harmonious analogous color waves, playful confetti sprinkle accents, and an iconic quote by Wassily Kandinsky. Centered on the idea that color holds its own expressive energy, this piece blends bold typography with smooth, neighboring color transitions to bring a fun, creative aesthetic to any digital space.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Graphic design & art inspiration displays</li><li>Studio, office, or desktop wallpapers</li><li>Creative wall art prints & digital frames</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Kinetic Color Complementary": {
+    desc: "Kinetic Color Complementary is a bold, retro-inspired poster design built around opposing color contrast, flowing waves, confetti sprinkle accents, and an iconic quote by Wassily Kandinsky. High-contrast pairings give the composition crisp visual tension and energy for digital or print displays.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Graphic design & art inspiration displays</li><li>Studio, office, or desktop wallpapers</li><li>Creative wall art prints & digital frames</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Kinetic Color Monochromatic": {
+    desc: "Kinetic Color Monochromatic is a sleek, retro-inspired poster design built from tints, tones, and shades of a single hue family, paired with confetti sprinkle accents and an iconic quote by Wassily Kandinsky for cohesive tonal depth.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Graphic design & art inspiration displays</li><li>Studio, office, or desktop wallpapers</li><li>Creative wall art prints & digital frames</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Kinetic Color Triadic": {
+    desc: "Kinetic Color Triadic is a lively, retro-inspired poster design featuring three evenly spaced hues across the color wheel, flowing waves, confetti sprinkle accents, and an iconic quote by Wassily Kandinsky for balanced chromatic energy.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Graphic design & art inspiration displays</li><li>Studio, office, or desktop wallpapers</li><li>Creative wall art prints & digital frames</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Hunter": {
+    desc: "Hunter is a captivating fantasy digital illustration featuring an archer adorned in a red hooded tunic, posed amidst a sunlit, golden forest setting. Highlighted by warm dappled lighting, lush forest foliage, and rich earthy tones, this piece brings a dramatic and mystical aesthetic to digital screens and fantasy art collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Killua": {
+    desc: "Electric Godspeed is a dynamic anime fanart work featuring Killua harnessing high-voltage electrical Nen power. With glowing ice-blue eyes and intense lightning aura arcs, this high-contrast piece captures pure speed and focus—perfect for anime fans, gaming setups, or digital wallpaper collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Anime fans & collectors</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Last Voyage": {
+    desc: "The Last Voyage is a cinematic fantasy artwork featuring a lone traveler navigating stormy waters toward a mysterious castle beneath a sky lit by lightning. This dark, atmospheric piece is perfect for fantasy lovers, gothic décor, gaming rooms, or digital wallpaper collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Moonlight Dance": {
+    desc: "Moonlight Dance is a ethereal digital illustration featuring a figure set against a glowing, oversized pink moon. Highlighted by rich purple hues, vibrant neon accents, and calm water reflections, this piece adds a dreamlike atmosphere to digital displays and artwork collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Dance enthusiasts & performers</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Palm Tree": {
+    desc: "Palm Tree is a vibrant tropical digital illustration featuring a stylized palm tree on an isolated desert island surrounded by calm ocean waves, soft clouds, and flying birds. Highlighted by warm sandy tones, lush greens, and a clear blue sky, this piece brings a relaxing, sun-soaked aesthetic to digital displays and illustration collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Beach & tropical art displays</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Wrath Of The Leviathan": {
+    desc: "Wrath Of The Leviathan is a dramatic, high-fantasy digital illustration capturing an epic showdown between a solitary armored warrior and a towering, monstrous sea serpent emerging from turbulent ocean waters. Rich with dark, cinematic atmosphere and dynamic lighting, this piece is ideal for fantasy fans, digital art collectors, and gamer desktop setups.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Mythology & fantasy art enthusiasts</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Royal Model": {
+    desc: "Royal Model is an elegant high-fashion digital illustration featuring a figure in a floor-length blue gradient gown set against an intricate decorative backdrop. Highlighted by rich blue tones and delicate linework, this piece adds a refined aesthetic to digital displays and fashion art collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Art collectors & enthusiasts</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Starlit Meadow": {
+    desc: "Starlit Meadow is a charming digital illustration featuring an anime-style elf girl reaching out to a glowing butterfly in a magical, flower-filled field at twilight. Enhanced by glowing specks of light, soft purple gradients, and a gentle crescent moon, this artwork adds a serene and magical feel to screens and digital art collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Nature & landscape art enthusiasts</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  },
+  "Summer Poster": {
+    desc: "Summer Poster is a vibrant, tropical digital illustration featuring sunglasses, palm silhouettes, and retro wavy text set against bright pink and teal gradients. Capturing a breezy, sun-soaked vacation aesthetic, this piece adds a fun, cheerful pop of color to digital displays and artwork collections.",
+    specsHeading: "What's Included",
+    specsList: "<li>1 High-Resolution PNG File</li><li>Instant Digital Download</li>",
+    secondaryHeading: "Perfect For",
+    secondaryList: "<li>Seasonal art displays</li><li>Digital wallpapers & screensavers</li><li>Art prints & creative displays</li><li>Personal art display</li>",
+    license: "• Personal use only. Commercial use is prohibited."
+  }
+};
+
+if (productDescriptions[pTitle]) {
+  const prodData = productDescriptions[pTitle];
+  document.getElementById('productDescription').textContent = prodData.desc;
+  document.getElementById('specsHeading').textContent = prodData.specsHeading;
+  document.getElementById('specsList').innerHTML = prodData.specsList;
+  document.getElementById('secondaryHeading').textContent = prodData.secondaryHeading;
+  document.getElementById('secondaryList').innerHTML = prodData.secondaryList;
+  document.getElementById('licenseText').textContent = prodData.license;
+} else if (pPrice === 12.00) {
+  document.getElementById('productDescription').textContent = `${pTitle} is an original digital graphic art piece created with intentional color theory, precise vector line work, and modern aesthetic styling. Designed to bring vibrant visual storytelling and creative energy to any digital or print display.`;
+}
+
+const cartIcon = document.getElementById('cart-icon');
+const cartIconWrapper = document.getElementById('cartIconWrapper');
+const cartSidebar = document.getElementById('cartSidebar');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartCloseBtn = document.getElementById('cartCloseBtn');
+
+cartIcon.addEventListener('click', (e) => {
+  e.preventDefault();
+  cartSidebar.classList.add('active');
+  cartOverlay.classList.add('active');
+});
+
+[cartCloseBtn, cartOverlay].forEach(el => {
+  el.addEventListener('click', () => {
+    cartSidebar.classList.remove('active');
+    cartOverlay.classList.remove('active');
+  });
+});
+
+function triggerCartBounce() {
+  if (!cartIconWrapper) return;
+  cartIconWrapper.classList.remove('cart-bounce');
+  void cartIconWrapper.offsetWidth;
+  cartIconWrapper.classList.add('cart-bounce');
+}
+
+let cartItemsList = JSON.parse(localStorage.getItem('chesca_cart')) || [];
+let cartTotal = cartItemsList.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+
+function initCartUI() {
+    updateCartBadge();
+    document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+
+    const cartBody = document.getElementById('cartBody');
+    const emptyText = document.getElementById('cartEmptyText');
+
+    if (cartItemsList.length > 0 && emptyText) {
+        emptyText.remove();
+    }
+
+    cartItemsList.forEach((item) => {
+        const newCartItem = document.createElement('div');
+        newCartItem.className = 'cart-item';
+        newCartItem.style.cssText = 'position: relative; display: flex; gap: 15px; align-items: center; margin-bottom: 20px;';
+        newCartItem.innerHTML = `
+            <img src="${item.image}" alt="${item.title}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #ffe5e5;">
+            <div class="cart-item-details" style="display: flex; flex-direction: column; gap: 5px;">
+                <span class="cart-item-title" style="color: #333333; font-weight: 500; font-size: 0.95rem;">${item.title}</span>
+                <span class="cart-item-price" style="color: #ff94a8; font-weight: bold; font-size: 0.95rem; font-family: 'Bebas Kai', sans-serif;">$${item.price.toFixed(2)}</span>
+            </div>
+            <button class="cart-item-remove" data-title="${item.title}" data-price="${item.price}" style="position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 1.2rem; color: #ff94a8; cursor: pointer; padding: 0; line-height: 1;">&times;</button>
+        `;
+
+        newCartItem.querySelector('.cart-item-remove').addEventListener('click', function() {
+            const itemTitle = this.getAttribute('data-title');
+            const itemPrice = parseFloat(this.getAttribute('data-price'));
+
+            cartTotal -= itemPrice;
+            if (cartTotal < 0) cartTotal = 0;
+            document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+
+            const itemIndex = cartItemsList.findIndex(i => i.title === itemTitle);
+            if (itemIndex > -1) {
+                cartItemsList.splice(itemIndex, 1);
+            }
+
+            localStorage.setItem('chesca_cart', JSON.stringify(cartItemsList));
+            updateCartBadge();
+            newCartItem.remove();
+
+            if (cartBody.children.length === 0) {
+                const emptyMsg = document.createElement('div');
+                emptyMsg.className = 'cart-empty-text';
+                emptyMsg.id = 'cartEmptyText';
+                emptyMsg.textContent = 'Your cart is empty.';
+                cartBody.appendChild(emptyMsg);
+            }
+        });
+
+        cartBody.appendChild(newCartItem);
+    });
+}
+
+initCartUI();
+
+function updateCartBadge() {
+    const badge = document.getElementById('cartBadge');
+    if (!badge) return;
+    const totalCount = cartItemsList.reduce((sum, item) => sum + (item.quantity || 1), 0);
+
+    badge.textContent = totalCount;
+    if (totalCount > 0) {
+        badge.classList.add('active');
+    } else {
+        badge.classList.remove('active');
+    }
+}
+
+document.getElementById('addToCartBtn').addEventListener('click', () => {
+  const itemTitleWithQty = pTitle;
+  const itemPrice = pPrice;
+
+  cartItemsList.push({ title: itemTitleWithQty, price: itemPrice, image: pImage });
+  localStorage.setItem('chesca_cart', JSON.stringify(cartItemsList));
+  updateCartBadge();
+
+  const mainImg = document.querySelector('.product-main-img');
+  if (mainImg && cartIcon) {
+    const imgRect = mainImg.getBoundingClientRect();
+    const cartRect = cartIcon.getBoundingClientRect();
+
+    const flyer = document.createElement('img');
+    flyer.src = pImage;
+    flyer.className = 'flying-item';
+    flyer.style.left = imgRect.left + 'px';
+    flyer.style.top = imgRect.top + 'px';
+    document.body.appendChild(flyer);
+
+    flyer.getBoundingClientRect();
+
+    flyer.style.left = cartRect.left + 'px';
+    flyer.style.top = cartRect.top + 'px';
+    flyer.style.width = '20px';
+    flyer.style.height = '20px';
+    flyer.style.transform = 'scale(0.2)';
+    flyer.style.opacity = '0.5';
+
+    setTimeout(() => {
+      flyer.remove();
+      triggerCartBounce();
+    }, 800);
+  } else {
+    triggerCartBounce();
+  }
+
+  cartTotal += itemPrice;
+  document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+
+  const cartBody = document.getElementById('cartBody');
+  const emptyText = document.getElementById('cartEmptyText');
+  if (emptyText) emptyText.remove();
+
+  const newCartItem = document.createElement('div');
+  newCartItem.className = 'cart-item';
+  newCartItem.style.cssText = 'position: relative; display: flex; gap: 15px; align-items: center; margin-bottom: 20px;';
+  newCartItem.innerHTML = `
+      <img src="${pImage}" alt="${pTitle}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #ffe5e5;">
+      <div class="cart-item-details" style="display: flex; flex-direction: column; gap: 5px;">
+          <span class="cart-item-title" style="color: #333333; font-weight: 500; font-size: 0.95rem;">${itemTitleWithQty}</span>
+          <span class="cart-item-price" style="color: #ff94a8; font-weight: bold; font-size: 0.95rem; font-family: 'Bebas Kai', sans-serif;">$${itemPrice.toFixed(2)}</span>
+      </div>
+      <button class="cart-item-remove" data-title="${itemTitleWithQty}" data-price="${itemPrice}" style="position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 1.2rem; color: #ff94a8; cursor: pointer; padding: 0; line-height: 1;">&times;</button>
+  `;
+
+  newCartItem.querySelector('.cart-item-remove').addEventListener('click', function() {
+      const itemTitle = this.getAttribute('data-title');
+      const itemPrice = parseFloat(this.getAttribute('data-price'));
+
+      cartTotal -= itemPrice;
+      if (cartTotal < 0) cartTotal = 0;
+      document.getElementById('cartSubtotal').textContent = '$' + cartTotal.toFixed(2);
+
+      const index = cartItemsList.findIndex(i => i.title === itemTitle);
+      if (index > -1) {
+          cartItemsList.splice(index, 1);
+      }
+      localStorage.setItem('chesca_cart', JSON.stringify(cartItemsList));
+      updateCartBadge();
+
+      newCartItem.remove();
+
+      if (cartBody.children.length === 0) {
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'cart-empty-text';
+          emptyMsg.id = 'cartEmptyText';
+          emptyMsg.textContent = 'Your cart is empty.';
+          cartBody.appendChild(emptyMsg);
+      }
+  });
+
+  cartBody.appendChild(newCartItem);
+
+  setTimeout(() => {
+    cartSidebar.classList.add('active');
+    cartOverlay.classList.add('active');
+  }, 700);
+});
+
+const allProducts = [
+  { title: "Chef Alien", price: 12.00, image: "../shop/images/chefalien.png" },
+  { title: "Kinetic Color", price: 12.00, image: "../shop/images/Color Theory_Main color.png" },
+  { title: "Kinetic Color Analogous", price: 12.00, image: "../shop/images/Color Theory_Analogous color.png" },
+  { title: "Kinetic Color Complementary", price: 12.00, image: "../shop/images/Color Theory_Complementary color.png" },
+  { title: "Kinetic Color Monochromatic", price: 12.00, image: "../shop/images/Color Theory_Monochromatic color.png" },
+  { title: "Kinetic Color Triadic", price: 12.00, image: "../shop/images/Color Theory_Triadic color.png" },
+  { title: "Hunter", price: 12.00, image: "../shop/images/Hunter.png" },
+  { title: "Killua", price: 12.00, image: "../shop/images/Killua.png" },
+  { title: "Last Voyage", price: 12.00, image: "../shop/images/last voyage.png" },
+  { title: "Moonlight Dance", price: 12.00, image: "../shop/images/moonlight dance.png" },
+  { title: "Palm Tree", price: 12.00, image: "../shop/images/PalmTree.png" },
+  { title: "Royal Model", price: 12.00, image: "../shop/images/royal model.png" },
+  { title: "Starlit Meadow", price: 12.00, image: "../shop/images/starlitmeadow.png" },
+  { title: "Summer Poster", price: 12.00, image: "../shop/images/summer poster.png" },
+  { title: "Wrath Of The Leviathan", price: 12.00, image: "../shop/images/Wrath Of The Leviathan.png" },
+  { title: "Imperial Duel Playing Cards Gold Gilded Edition", price: 64.99, image: "../shop/images/card3.png" },
+  { title: "Imperial Duel Playing Cards", price: 44.99, image: "../shop/images/card3.png" },
+  { title: "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box", price: 69.99, image: "../shop/images/card3.png" },
+  { title: "Imperial Duel Playing Cards + Drawer Box", price: 49.99, image: "../shop/images/card3.png" }
+];
+
+const filteredProducts = allProducts.filter(item => item.title !== pTitle);
+const shuffled = [...filteredProducts].sort(() => 0.5 - Math.random());
+const randomFour = shuffled.slice(0, 4);
+
+const relatedGrid = document.getElementById('relatedGrid');
+randomFour.forEach(prod => {
+  const itemLink = document.createElement('a');
+  itemLink.href = `preview.html?title=${encodeURIComponent(prod.title)}&price=${prod.price.toFixed(2)}&image=${encodeURIComponent(prod.image)}`;
+  itemLink.className = 'related-item';
+  itemLink.innerHTML = `
+    <div class="related-img-box">
+      <img src="${prod.image}" alt="${prod.title}">
+    </div>
+    <div class="related-item-title">${prod.title}</div>
+    <div class="related-item-price">$${prod.price.toFixed(2)}</div>
+  `;
+  relatedGrid.appendChild(itemLink);
+});
+</script>
+
+<!-- Reviews Showcase Widget — Salt n' Fork -->
+<style>
+.rv-widget{max-width:var(--rv-max-width,900px);margin:0 auto;font-family:var(--rv-font,system-ui,-apple-system,sans-serif);background:var(--rv-bg,#fff);color:var(--rv-text,#1e293b);border-radius:var(--rv-radius,12px);padding:24px;line-height:1.5}.rv-header{text-align:center;margin-bottom:24px}.rv-widget-title{font-size:1.4rem;font-weight:700;color:var(--rv-primary,#3b82f6)}.rv-widget-subtitle{font-size:.9rem;color:var(--rv-text-secondary,#64748b);margin-top:2px}.rv-aggregate{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap}.rv-aggregate-score{text-align:center}.rv-aggregate-number{font-size:3rem;font-weight:700;color:var(--rv-text,#1e293b);line-height:1}.rv-aggregate-stars{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:4px}.rv-aggregate-count{font-size:.85rem;color:var(--rv-text-secondary,#64748b);margin-top:4px}.rv-distribution{display:flex;flex-direction:column;gap:4px;min-width:200px}.rv-dist-row{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--rv-text-secondary,#64748b)}.rv-dist-label{min-width:20px;text-align:right}.rv-dist-bar{flex:1;height:8px;background:var(--rv-border,#e2e8f0);border-radius:4px;overflow:hidden}.rv-dist-fill{height:100%;background:var(--rv-star,#f59e0b);border-radius:4px;transition:width .3s}.rv-dist-count{min-width:20px}.rv-write-review-btn{display:inline-block;margin-top:16px;padding:10px 24px;background:var(--rv-primary,#3b82f6);color:#fff;border:none;border-radius:var(--rv-radius,12px);font-size:.88rem;font-weight:500;cursor:pointer;text-decoration:none;font-family:inherit;transition:opacity .15s}.rv-write-review-btn:hover{opacity:.85}.rv-filters{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}.rv-search{padding:8px 12px 8px 36px;border:1px solid var(--rv-border,#e2e8f0);border-radius:var(--rv-radius,12px);font-size:.85rem;font-family:inherit;background:var(--rv-card-bg,#f8fafc);color:var(--rv-text,#1e293b);outline:none;min-width:200px;transition:border-color .15s}.rv-search:focus{border-color:var(--rv-primary,#3b82f6)}.rv-search::placeholder{color:var(--rv-text-secondary,#64748b);opacity:.6}.rv-search-wrap{position:relative;display:inline-block}.rv-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--rv-text-secondary,#64748b);opacity:.5}.rv-filter-pills{display:flex;gap:6px;flex-wrap:wrap}.rv-filter-pills+.rv-filter-pills{margin-left:8px;padding-left:16px;border-left:1px solid var(--rv-border,#e2e8f0)}.rv-pill{padding:4px 12px;border:1px solid var(--rv-border,#e2e8f0);border-radius:20px;font-size:.78rem;cursor:pointer;font-family:inherit;background:var(--rv-card-bg,#f8fafc);color:var(--rv-text,#1e293b);transition:all .15s;display:inline-flex;align-items:center;gap:4px}.rv-pill:hover{opacity:.8}.rv-pill.active{background:var(--pill-color,var(--rv-primary,#3b82f6));color:#fff;border-color:var(--pill-color,var(--rv-primary,#3b82f6))}.rv-card{position:relative;overflow:hidden}.rv-card-classic{border:1px solid var(--rv-border,#e2e8f0);border-radius:var(--rv-radius,12px);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:24px;background:var(--rv-card-bg,#f8fafc)}.rv-card-bubble{background:var(--rv-card-bg,#f8fafc);border-radius:20px;padding:24px;position:relative}.rv-card-bubble::after{content:"";position:absolute;bottom:-10px;left:24px;width:20px;height:20px;background:var(--rv-card-bg,#f8fafc);transform:rotate(45deg)}.rv-card-minimal{padding:20px 0;border-bottom:1px solid var(--rv-border,#e2e8f0);background:transparent}.rv-card-source-badge{position:absolute;top:12px;right:12px;opacity:.7}.rv-card-minimal .rv-card-source-badge{top:20px;right:0}.rv-card-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1rem;color:#fff}.rv-card-avatar img{width:100%;height:100%;object-fit:cover}.rv-card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}.rv-card-name{font-weight:600;font-size:.92rem;color:var(--rv-text,#1e293b);display:flex;align-items:center;gap:6px}.rv-card-stars{display:flex;gap:1px;align-items:center}.rv-card-date{font-size:.75rem;color:var(--rv-text-secondary,#64748b);margin-top:2px}.rv-card-text{font-size:.88rem;color:var(--rv-text,#1e293b);line-height:1.6;opacity:.9;margin-bottom:10px}.rv-card-readmore{color:var(--rv-primary,#3b82f6);font-size:.82rem;font-weight:500;cursor:pointer;border:none;background:none;padding:0;font-family:inherit}.rv-card-readmore:hover{text-decoration:underline}.rv-card-category{display:inline-block;padding:2px 10px;border-radius:10px;font-size:.7rem;font-weight:500;color:#fff}.rv-card-featured{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:500;color:var(--rv-star,#f59e0b);margin-left:8px}.rv-card-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.rv-grid{display:grid;gap:20px}.rv-list{display:flex;flex-direction:column;gap:0;max-width:700px;margin:0 auto}.rv-masonry{column-gap:20px}.rv-masonry .rv-card{break-inside:avoid;margin-bottom:20px}.rv-slider-wrap{position:relative;overflow:hidden;padding:0 48px}.rv-slider-track{display:flex;transition:transform .4s ease}.rv-slider-slide{flex-shrink:0;padding:0 10px;width:100%}.rv-slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:var(--rv-card-bg,#fff);border:1px solid var(--rv-border,#e2e8f0);box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;color:var(--rv-text,#1e293b);transition:background .15s}.rv-slider-arrow:hover{background:var(--rv-primary,#3b82f6);color:#fff}.rv-slider-prev{left:0}.rv-slider-next{right:0}.rv-slider-dots{display:flex;justify-content:center;gap:6px;margin-top:16px}.rv-slider-dot{width:8px;height:8px;border-radius:50%;background:var(--rv-border,#e2e8f0);cursor:pointer;transition:background .15s}.rv-slider-dot.active{background:var(--rv-primary,#3b82f6)}.rv-anim-fade{opacity:0;transition:opacity .4s ease}.rv-anim-fade.rv-visible{opacity:1}.rv-anim-slide-up{opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .4s ease}.rv-anim-slide-up.rv-visible{opacity:1;transform:translateY(0)}.rv-branding{text-align:center;margin-top:20px;font-size:.7rem;color:var(--rv-text-secondary,#64748b);opacity:.6}.rv-branding a{color:inherit;text-decoration:none}.rv-branding a:hover{text-decoration:underline}.rv-empty{text-align:center;padding:40px 20px;color:var(--rv-text-secondary,#64748b);font-style:italic}@media(max-width:900px){.rv-grid{grid-template-columns:repeat(2,1fr)!important}.rv-masonry{column-count:2!important}}@media(max-width:640px){.rv-grid{grid-template-columns:1fr!important}.rv-masonry{column-count:1!important}.rv-widget{padding:16px 12px}.rv-aggregate{flex-direction:column;gap:16px}.rv-filters{flex-direction:column}.rv-search{width:100%;min-width:unset}.rv-filter-pills{justify-content:center}}
+</style>
+
+<script>
+(function() {
+"use strict";
+
+function escapeHtml(s) {
+            if (!s) return '';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+function safeUrl(url) {
+            if (!url) return '';
+            var s = String(url).trim();
+            if (/^javascript:/i.test(s) || /^data:/i.test(s) || /^vbscript:/i.test(s)) return '';
+            return escapeHtml(s);
+        }
+
+function getInitials(name) {
+            if (!name) return '?';
+            var parts = name.trim().split(/\s+/);
+            if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            return parts[0][0].toUpperCase();
+        }
+
+function getAvatarColor(name) {
+            var hash = 0;
+            var str = name || 'A';
+            for (var i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            var colors = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16'];
+            return colors[Math.abs(hash) % colors.length];
+        }
+
+function formatRelativeDate(dateStr) {
+            if (!dateStr) return '';
+            var parts = dateStr.split('-');
+            var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            var now = new Date();
+            var diffMs = now.getTime() - d.getTime();
+            var diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) return dateStr;
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return diffDays + ' days ago';
+            if (diffDays < 30) {
+                var weeks = Math.floor(diffDays / 7);
+                return weeks === 1 ? '1 week ago' : weeks + ' weeks ago';
+            }
+            if (diffDays < 365) {
+                var months = Math.floor(diffDays / 30);
+                return months === 1 ? '1 month ago' : months + ' months ago';
+            }
+            var months2 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            return months2[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+        }
+
+function getCategoryById(catId, categories) {
+            for (var i = 0; i < categories.length; i++) {
+                if (categories[i].id === catId) return categories[i];
+            }
+            return null;
+        }
+
+function getStarSVG(type, color, size) {
+            var sz = size || 16;
+            var c = color || '#ff94a8';
+            if (type === 'full') {
+                return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 20 20" fill="' + c + '"><path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.49L10 14.27 5.06 16.7l.94-5.49-4-3.9 5.53-.8z"/></svg>';
+            }
+            if (type === 'half') {
+                return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 20 20"><defs><clipPath id="rvHalf"><rect x="0" y="0" width="10" height="20"/></clipPath></defs><path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.49L10 14.27 5.06 16.7l.94-5.49-4-3.9 5.53-.8z" fill="#d1d5db"/><path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.49L10 14.27 5.06 16.7l.94-5.49-4-3.9 5.53-.8z" fill="' + c + '" clip-path="url(#rvHalf)"/></svg>';
+            }
+            return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 20 20" fill="#d1d5db"><path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.49L10 14.27 5.06 16.7l.94-5.49-4-3.9 5.53-.8z"/></svg>';
+        }
+
+function getStarsHTML(rating, color, size) {
+            var h = '';
+            for (var i = 1; i <= 5; i++) {
+                if (rating >= i) h += getStarSVG('full', color, size);
+                else if (rating >= i - 0.5) h += getStarSVG('half', color, size);
+                else h += getStarSVG('empty', null, size);
+            }
+            return h;
+        }
+
+function getSourceSVG(source, size) {
+            var sz = size || 18;
+            switch (source) {
+                case 'google':
+                    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>';
+                case 'yelp':
+                    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="#D32323"><path d="M12.6 2.4c-.3-.5-.9-.4-1.3-.2-.4.2-3.7 4.6-3.9 5-.2.4-.1.8.3 1l2.5 1.3c.4.2.8.1 1-.2.2-.3 1.7-5.3 1.8-5.6 0-.2 0-.6-.4-1.3zm-5 8.6c-.4-.2-.8 0-1 .3L4 14.8c-.2.4-.1.9.2 1.1.3.2 4.5 2 4.9 2.1.4.1.8-.1.9-.5.1-.4-1.6-6.1-1.8-6.3-.1-.1-.3-.2-.6-.2zm.5 8.5c-.1-.4-.5-.6-.9-.5-.4.1-4.6 1.8-4.9 2-.3.2-.4.7-.1 1.1.3.4 3.6 3.5 3.9 3.7.3.2.7.2 1-.1.3-.3 1.2-5.8 1-6.2zM18 15.5c.3-.3.3-.8 0-1.1-.3-.3-5.2-3.1-5.5-3.2-.3-.1-.7 0-.9.4-.2.4.5 6 .6 6.4.1.4.4.6.8.5.4-.1 4.7-2.7 5-3zm1.5-5.5c0-.5-.6-.7-.9-.7-.3 0-5.7.8-6 .9-.3.1-.5.5-.4.9.1.4 3.3 5.1 3.6 5.3.3.2.7.2 1-.1.3-.3 2.7-5.8 2.7-6.3z"/></svg>';
+                case 'facebook':
+                    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>';
+                case 'trustpilot':
+                    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="#00B67A"><path d="M12 1.5l2.94 6.04 6.56.96-4.75 4.63 1.12 6.54L12 16.27l-5.87 3.4 1.12-6.54-4.75-4.63 6.56-.96z"/></svg>';
+                case 'tripadvisor':
+                    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="#34E0A1"><circle cx="8" cy="14" r="3" stroke="#34E0A1" stroke-width="1.5" fill="none"/><circle cx="16" cy="14" r="3" stroke="#34E0A1" stroke-width="1.5" fill="none"/><circle cx="8" cy="14" r="1" fill="#34E0A1"/><circle cx="16" cy="14" r="1" fill="#34E0A1"/><path d="M5 11c0-3.87 3.13-7 7-7s7 3.13 7 7" fill="none" stroke="#34E0A1" stroke-width="1.5"/><path d="M1 11h4M19 11h4" stroke="#34E0A1" stroke-width="1.5"/></svg>';
+                default:
+                    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="currentColor" opacity="0.3"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>';
+            }
+        }
+
+function getVerifiedSVG(size) {
+            var sz = size || 14;
+            return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 20 20" fill="#3b82f6"><path d="M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.3 7.7l-5 5a1 1 0 0 1-1.4 0l-2.2-2.2a1 1 0 1 1 1.4-1.4l1.5 1.5 4.3-4.3a1 1 0 1 1 1.4 1.4z"/></svg>';
+        }
+
+function getFeaturedSVG() {
+            return '<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.5l-3.7 1.8.7-4.1-3-2.9 4.2-.7z"/></svg>';
+        }
+
+function getSearchSVG() {
+            return '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>';
+        }
+
+function getArrowSVG(dir) {
+            if (dir === 'left') return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg>';
+            return '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 4l6 6-6 6"/></svg>';
+        }
+
+function parseDateCell(val) {
+            if (!val) return '';
+            var s = String(val);
+            var m = s.match(/Date\((\d+),(\d+),(\d+)\)/);
+            if (m) return m[1] + '-' + ('0' + (parseInt(m[2]) + 1)).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+            if (s.indexOf('/') !== -1) {
+                var dp = s.split('/');
+                if (dp.length === 3) return dp[2] + '-' + ('0' + dp[0]).slice(-2) + '-' + ('0' + dp[1]).slice(-2);
+            }
+            return s;
+        }
+
+function renderWidget(container, data, opts) {
+            var reviews = data.reviews || [];
+            var categories = data.categories || [];
+            opts = opts || {};
+
+            var searchQuery = '';
+            var activeCategoryId = '';
+            var activeSourceFilter = '';
+
+            function getVisibleReviews() {
+                var visible = [];
+                for (var i = 0; i < reviews.length; i++) {
+                    var r = reviews[i];
+                    if (r.visible === false) continue;
+                    if (r.rating < (opts.minRating || 1)) continue;
+                    if (searchQuery) {
+                        var q = searchQuery.toLowerCase();
+                        var match = (r.name || '').toLowerCase().indexOf(q) !== -1 ||
+                                    (r.text || '').toLowerCase().indexOf(q) !== -1;
+                        if (!match) continue;
+                    }
+                    if (activeCategoryId && r.categoryId !== activeCategoryId) continue;
+                    if (activeSourceFilter && r.source !== activeSourceFilter) continue;
+                    visible.push(r);
+                }
+                var sortBy = opts.sortBy || 'newest';
+                visible.sort(function(a, b) {
+                    if (sortBy === 'newest') return (b.date || '').localeCompare(a.date || '');
+                    if (sortBy === 'oldest') return (a.date || '').localeCompare(b.date || '');
+                    if (sortBy === 'highest') return b.rating - a.rating;
+                    if (sortBy === 'lowest') return a.rating - b.rating;
+                    if (sortBy === 'random') return Math.random() - 0.5;
+                    return 0;
+                });
+                return visible;
+            }
+
+            function render() {
+                var h = '';
+                var t = opts.theme || {};
+                var vars = '';
+                vars += '--rv-primary:' + (t.primaryColor || '#3b82f6') + ';';
+                vars += '--rv-star:' + (t.starColor || '#f59e0b') + ';';
+                vars += '--rv-text:' + (t.textColor || '#1e293b') + ';';
+                vars += '--rv-text-secondary:' + (t.textSecondary || '#64748b') + ';';
+                vars += '--rv-bg:' + (t.backgroundColor || '#ffffff') + ';';
+                vars += '--rv-card-bg:' + (t.cardBackground || '#f8fafc') + ';';
+                vars += '--rv-border:' + (t.borderColor || '#e2e8f0') + ';';
+                vars += '--rv-font:' + (t.fontFamily || 'system-ui, -apple-system, sans-serif') + ';';
+                vars += '--rv-radius:' + (t.borderRadius || '12px') + ';';
+                if (opts.maxWidth) vars += '--rv-max-width:' + opts.maxWidth + 'px;';
+
+                if (opts.widgetDarkMode) {
+                    var dk = opts.darkTheme || {};
+                    if (dk.textColor) vars += '--rv-text:' + dk.textColor + ';';
+                    if (dk.textSecondary) vars += '--rv-text-secondary:' + dk.textSecondary + ';';
+                    if (dk.backgroundColor) vars += '--rv-bg:' + dk.backgroundColor + ';';
+                    if (dk.cardBackground) vars += '--rv-card-bg:' + dk.cardBackground + ';';
+                    if (dk.borderColor) vars += '--rv-border:' + dk.borderColor + ';';
+                }
+
+                h += '<div class="rv-widget" role="region" aria-label="Customer Reviews" style="' + vars + '">';
+
+                var visible = getVisibleReviews();
+                var allVisible = [];
+                for (var vi = 0; vi < reviews.length; vi++) {
+                    if (reviews[vi].visible !== false) allVisible.push(reviews[vi]);
+                }
+
+                if (opts.showAggregateHeader !== false && allVisible.length > 0) {
+                    h += '<div class="rv-header">';
+                    if (opts.widgetTitle) h += '<div class="rv-widget-title">' + escapeHtml(opts.widgetTitle) + '</div>';
+                    if (opts.widgetSubtitle) h += '<div class="rv-widget-subtitle">' + escapeHtml(opts.widgetSubtitle) + '</div>';
+
+                    var totalRating = 0;
+                    var starCounts = [0,0,0,0,0];
+                    for (var ai = 0; ai < allVisible.length; ai++) {
+                        totalRating += allVisible[ai].rating;
+                        starCounts[allVisible[ai].rating - 1]++;
+                    }
+                    var avgRating = allVisible.length > 0 ? totalRating / allVisible.length : 0;
+
+                    h += '<div class="rv-aggregate">';
+                    h += '<div class="rv-aggregate-score">';
+                    h += '<div class="rv-aggregate-number" aria-label="Average rating ' + avgRating.toFixed(1) + ' out of 5">' + avgRating.toFixed(1) + '</div>';
+                    h += '<div class="rv-aggregate-stars" aria-hidden="true">' + getStarsHTML(avgRating, t.starColor, 20) + '</div>';
+                    h += '<div class="rv-aggregate-count">Based on ' + allVisible.length + ' review' + (allVisible.length !== 1 ? 's' : '') + '</div>';
+                    h += '</div>';
+
+                    h += '<div class="rv-distribution">';
+                    for (var si = 4; si >= 0; si--) {
+                        var pct = allVisible.length > 0 ? (starCounts[si] / allVisible.length * 100) : 0;
+                        h += '<div class="rv-dist-row">';
+                        h += '<span class="rv-dist-label">' + (si + 1) + '</span>';
+                        h += getStarSVG('full', t.starColor, 12);
+                        h += '<div class="rv-dist-bar"><div class="rv-dist-fill" style="width:' + pct + '%"></div></div>';
+                        h += '<span class="rv-dist-count">' + starCounts[si] + '</span>';
+                        h += '</div>';
+                    }
+                    h += '</div>';
+                    h += '</div>';
+
+                    if (opts.showWriteReview && opts.writeReviewUrl) {
+                        h += '<a href="' + safeUrl(opts.writeReviewUrl) + '" target="_blank" rel="noopener" class="rv-write-review-btn">' + escapeHtml(opts.writeReviewLabel || 'Write a Review') + '</a>';
+                    }
+
+                    h += '</div>';
+                } else if (opts.widgetTitle || opts.widgetSubtitle) {
+                    h += '<div class="rv-header">';
+                    if (opts.widgetTitle) h += '<div class="rv-widget-title">' + escapeHtml(opts.widgetTitle) + '</div>';
+                    if (opts.widgetSubtitle) h += '<div class="rv-widget-subtitle">' + escapeHtml(opts.widgetSubtitle) + '</div>';
+                    h += '</div>';
+                }
+
+                var hasFilters = opts.showSearch || (opts.showFilters && categories.length > 0) || opts.showSourceFilter;
+                if (hasFilters) {
+                    h += '<div class="rv-filters">';
+                    if (opts.showSearch) {
+                        h += '<div class="rv-search-wrap">';
+                        h += '<span class="rv-search-icon">' + getSearchSVG() + '</span>';
+                        h += '<input class="rv-search" type="text" placeholder="Search reviews..." value="' + escapeHtml(searchQuery) + '" aria-label="Search reviews">';
+                        h += '</div>';
+                    }
+                    if (opts.showFilters && categories.length > 0) {
+                        h += '<div class="rv-filter-pills" role="toolbar" aria-label="Filter by category">';
+                        h += '<button class="rv-pill' + (!activeCategoryId ? ' active' : '') + '" data-cat="">All</button>';
+                        for (var ci = 0; ci < categories.length; ci++) {
+                            var cat = categories[ci];
+                            h += '<button class="rv-pill' + (activeCategoryId === cat.id ? ' active' : '') + '" data-cat="' + cat.id + '" style="--pill-color:' + cat.color + '">' + escapeHtml(cat.name) + '</button>';
+                        }
+                        h += '</div>';
+                    }
+                    if (opts.showSourceFilter) {
+                        var sources = {};
+                        for (var sfi = 0; sfi < reviews.length; sfi++) {
+                            if (reviews[sfi].visible !== false && reviews[sfi].source) sources[reviews[sfi].source] = true;
+                        }
+                        var sourceList = Object.keys(sources);
+                        if (sourceList.length > 1) {
+                            h += '<div class="rv-filter-pills" role="toolbar" aria-label="Filter by source">';
+                            h += '<button class="rv-pill' + (!activeSourceFilter ? ' active' : '') + '" data-source="">All Sources</button>';
+                            var sourceNames = { google: 'Google', yelp: 'Yelp', facebook: 'Facebook', trustpilot: 'Trustpilot', tripadvisor: 'TripAdvisor', manual: 'Manual' };
+                            for (var sli = 0; sli < sourceList.length; sli++) {
+                                var src = sourceList[sli];
+                                h += '<button class="rv-pill' + (activeSourceFilter === src ? ' active' : '') + '" data-source="' + src + '">';
+                                h += getSourceSVG(src, 14) + ' ' + (sourceNames[src] || src);
+                                h += '</button>';
+                            }
+                            h += '</div>';
+                        }
+                    }
+                    h += '</div>';
+                }
+
+                if (visible.length === 0) {
+                    h += '<div class="rv-empty">No reviews found for this product yet. Be the first to write one!</div>';
+                } else {
+                    var animClass = opts.animation === 'fade' ? 'rv-anim-fade' : (opts.animation === 'slide-up' ? 'rv-anim-slide-up' : '');
+                    var layout = opts.layout || 'grid';
+                    var cardStyle = opts.cardStyle || 'classic';
+                    var cols = opts.columns || 3;
+
+                    if (layout === 'slider') {
+                        h += renderSlider(visible, animClass, cardStyle, t, categories, opts);
+                    } else if (layout === 'masonry') {
+                        h += '<div class="rv-masonry" style="column-count:' + cols + '">';
+                        for (var mi = 0; mi < visible.length; mi++) {
+                            h += renderCard(visible[mi], mi, animClass, cardStyle, t, categories, opts);
+                        }
+                        h += '</div>';
+                    } else if (layout === 'list') {
+                        h += '<div class="rv-list">';
+                        for (var li = 0; li < visible.length; li++) {
+                            h += renderCard(visible[li], li, animClass, cardStyle === 'classic' ? 'minimal' : cardStyle, t, categories, opts);
+                        }
+                        h += '</div>';
+                    } else {
+                        h += '<div class="rv-grid" style="grid-template-columns:repeat(' + cols + ',1fr)">';
+                        for (var gi = 0; gi < visible.length; gi++) {
+                            h += renderCard(visible[gi], gi, animClass, cardStyle, t, categories, opts);
+                        }
+                        h += '</div>';
+                    }
+                }
+
+                if (allVisible.length > 0) {
+                    var schemaTotal = 0;
+                    var schemaReviews = [];
+                    for (var ri = 0; ri < allVisible.length; ri++) {
+                        schemaTotal += allVisible[ri].rating;
+                        schemaReviews.push({
+                            '@type': 'Review',
+                            author: { '@type': 'Person', name: allVisible[ri].name },
+                            reviewRating: { '@type': 'Rating', ratingValue: String(allVisible[ri].rating) },
+                            reviewBody: allVisible[ri].text || '',
+                            datePublished: allVisible[ri].date || ''
+                        });
+                    }
+                    var schema = {
+                        '@context': 'https://schema.org',
+                        '@type': 'Product',
+                        name: opts.widgetTitle || pTitle,
+                        aggregateRating: {
+                            '@type': 'AggregateRating',
+                            ratingValue: (schemaTotal / allVisible.length).toFixed(1),
+                            bestRating: '5',
+                            worstRating: '1',
+                            reviewCount: String(allVisible.length)
+                        },
+                        review: schemaReviews
+                    };
+                    h += '<script type="application/ld+json">' + JSON.stringify(schema).replace(/<\//g, '<\\/') + '<\/script>';
+                }
+
+                if (opts.showBranding) {
+                    h += '<div class="rv-branding">Powered by <a href="https://embed.saltnfork.com" target="_blank" rel="noopener">Salt n\'Fork</a></div>';
+                }
+
+                h += '</div>';
+
+                if (opts.customCSS) {
+                    h += '<style>' + opts.customCSS + '</style>';
+                }
+
+                container.innerHTML = h;
+                attachWidgetListeners();
+
+                if (animClass) {
+                    var cards = container.querySelectorAll('.' + animClass);
+                    for (var ci2 = 0; ci2 < cards.length; ci2++) {
+                        (function(card, delay) {
+                            setTimeout(function() { card.classList.add('rv-visible'); }, delay);
+                        })(cards[ci2], ci2 * 50);
+                    }
+                }
+
+                if ((opts.layout || 'grid') === 'slider') {
+                    initSlider(container, opts);
+                }
+            }
+
+            function renderCard(review, idx, animClass, cardStyle, theme, cats, opts) {
+                var cls = 'rv-card rv-card-' + cardStyle;
+                if (animClass) cls += ' ' + animClass;
+                var h = '<div class="' + cls + '" role="article" aria-label="Review by ' + escapeHtml(review.name) + ', ' + review.rating + ' out of 5 stars" style="transition-delay:' + (idx * 0.05) + 's">';
+
+                if (opts.showSourceBadge !== false && review.source && review.source !== 'manual') {
+                    h += '<div class="rv-card-source-badge">';
+                    if (review.sourceUrl && safeUrl(review.sourceUrl)) {
+                        h += '<a href="' + safeUrl(review.sourceUrl) + '" target="_blank" rel="noopener" style="color:inherit">';
+                    }
+                    h += getSourceSVG(review.source, 22);
+                    if (review.sourceUrl && safeUrl(review.sourceUrl)) h += '</a>';
+                    h += '</div>';
+                }
+
+                h += '<div class="rv-card-top">';
+                if (review.avatar) {
+                    h += '<div class="rv-card-avatar"><img src="' + escapeHtml(review.avatar) + '" alt="' + escapeHtml(review.name) + '"></div>';
+                } else {
+                    h += '<div class="rv-card-avatar" style="background:' + getAvatarColor(review.name) + '">' + escapeHtml(getInitials(review.name)) + '</div>';
+                }
+                h += '<div>';
+                h += '<div class="rv-card-name">' + escapeHtml(review.name);
+                if (opts.showVerifiedBadge !== false && review.verified) {
+                    h += ' <span title="Verified">' + getVerifiedSVG(14) + '</span>';
+                }
+                if (review.featured) {
+                    h += '<span class="rv-card-featured">' + getFeaturedSVG() + ' Featured</span>';
+                }
+                h += '</div>';
+                h += '<div class="rv-card-stars" aria-hidden="true">' + getStarsHTML(review.rating, theme.starColor, 14) + '</div>';
+                if (opts.showDate !== false && review.date) {
+                    h += '<div class="rv-card-date">' + formatRelativeDate(review.date) + '</div>';
+                }
+                h += '</div>';
+                h += '</div>';
+
+                var maxChars = opts.maxCharacters || 200;
+                var text = review.text || '';
+                if (text.length > maxChars) {
+                    h += '<div class="rv-card-text">' + escapeHtml(text.substring(0, maxChars)) + '... <button class="rv-card-readmore" data-review-id="' + review.id + '" data-full-text="' + escapeHtml(text) + '" data-truncated="' + escapeHtml(text.substring(0, maxChars)) + '...">Read more</button></div>';
+                } else {
+                    h += '<div class="rv-card-text">' + escapeHtml(text) + '</div>';
+                }
+
+                var cat = getCategoryById(review.categoryId, cats);
+                if (cat) {
+                    h += '<div class="rv-card-footer"><span class="rv-card-category" style="background:' + cat.color + '">' + escapeHtml(cat.name) + '</span></div>';
+                }
+
+                h += '</div>';
+                return h;
+            }
+
+            function renderSlider(items, animClass, cardStyle, theme, cats, opts) {
+                var perSlide = opts.cardsPerSlide || 1;
+                var totalSlides = Math.ceil(items.length / perSlide);
+                var h = '<div class="rv-slider-wrap" data-total="' + totalSlides + '" data-per="' + perSlide + '">';
+                h += '<div class="rv-slider-track">';
+                for (var si = 0; si < totalSlides; si++) {
+                    h += '<div class="rv-slider-slide" style="width:100%;flex-shrink:0">';
+                    var slideGrid = perSlide > 1 ? '<div style="display:grid;grid-template-columns:repeat(' + perSlide + ',1fr);gap:16px">' : '';
+                    if (slideGrid) h += slideGrid;
+                    for (var ci = 0; ci < perSlide; ci++) {
+                        var idx = si * perSlide + ci;
+                        if (idx < items.length) {
+                            h += renderCard(items[idx], idx, animClass, cardStyle, theme, cats, opts);
+                        }
+                    }
+                    if (slideGrid) h += '</div>';
+                    h += '</div>';
+                }
+                h += '</div>';
+                h += '<button class="rv-slider-arrow rv-slider-prev" aria-label="Previous review">' + getArrowSVG('left') + '</button>';
+                h += '<button class="rv-slider-arrow rv-slider-next" aria-label="Next review">' + getArrowSVG('right') + '</button>';
+                h += '<div class="rv-slider-dots">';
+                for (var di = 0; di < totalSlides; di++) {
+                    h += '<div class="rv-slider-dot' + (di === 0 ? ' active' : '') + '" data-slide="' + di + '"></div>';
+                }
+                h += '</div>';
+                h += '</div>';
+                return h;
+            }
+
+            function initSlider(container, opts) {
+                var wrap = container.querySelector('.rv-slider-wrap');
+                if (!wrap) return;
+                var track = wrap.querySelector('.rv-slider-track');
+                var dots = wrap.querySelectorAll('.rv-slider-dot');
+                var prevBtn = wrap.querySelector('.rv-slider-prev');
+                var nextBtn = wrap.querySelector('.rv-slider-next');
+                var totalSlides = parseInt(wrap.getAttribute('data-total'));
+                var current = 0;
+                var autoplayTimer = null;
+
+                function goTo(idx) {
+                    if (idx < 0) idx = totalSlides - 1;
+                    if (idx >= totalSlides) idx = 0;
+                    current = idx;
+                    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+                    dots.forEach(function(d, i) {
+                        d.classList.toggle('active', i === current);
+                    });
+                }
+
+                if (prevBtn) prevBtn.addEventListener('click', function() { goTo(current - 1); resetAutoplay(); });
+                if (nextBtn) nextBtn.addEventListener('click', function() { goTo(current + 1); resetAutoplay(); });
+
+                dots.forEach(function(dot) {
+                    dot.addEventListener('click', function() {
+                        goTo(parseInt(this.getAttribute('data-slide')));
+                        resetAutoplay();
+                    });
+                });
+
+                function startAutoplay() {
+                    if (opts.autoplay !== false) {
+                        autoplayTimer = setInterval(function() { goTo(current + 1); }, opts.autoplaySpeed || 5000);
+                    }
+                }
+                function resetAutoplay() {
+                    clearInterval(autoplayTimer);
+                    startAutoplay();
+                }
+                startAutoplay();
+
+                wrap.addEventListener('mouseenter', function() { clearInterval(autoplayTimer); });
+                wrap.addEventListener('mouseleave', function() { startAutoplay(); });
+
+                var touchStartX = 0;
+                var touchEndX = 0;
+                wrap.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+                wrap.addEventListener('touchend', function(e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    var diff = touchStartX - touchEndX;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) goTo(current + 1);
+                        else goTo(current - 1);
+                        resetAutoplay();
+                    }
+                }, { passive: true });
+            }
+
+            function attachWidgetListeners() {
+                var widget = container.querySelector('.rv-widget');
+                if (!widget) return;
+
+                var searchInput = widget.querySelector('.rv-search');
+                if (searchInput) {
+                    searchInput.addEventListener('input', function() {
+                        searchQuery = this.value;
+                        render();
+                        var newSearch = container.querySelector('.rv-search');
+                        if (newSearch) {
+                            newSearch.focus();
+                            newSearch.selectionStart = newSearch.selectionEnd = newSearch.value.length;
+                        }
+                    });
+                }
+
+                widget.querySelectorAll('.rv-pill[data-cat]').forEach(function(pill) {
+                    pill.addEventListener('click', function() {
+                        activeCategoryId = this.getAttribute('data-cat');
+                        render();
+                    });
+                });
+
+                widget.querySelectorAll('.rv-pill[data-source]').forEach(function(pill) {
+                    pill.addEventListener('click', function() {
+                        activeSourceFilter = this.getAttribute('data-source');
+                        render();
+                    });
+                });
+
+                widget.querySelectorAll('.rv-card-readmore').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var textEl = this.parentElement;
+                        var full = this.getAttribute('data-full-text');
+                        var trunc = this.getAttribute('data-truncated');
+                        if (this.textContent === 'Read more') {
+                            textEl.innerHTML = full + ' <button class="rv-card-readmore">Show less</button>';
+                            textEl.querySelector('.rv-card-readmore').addEventListener('click', function() {
+                                textEl.innerHTML = trunc + ' <button class="rv-card-readmore" data-full-text="' + full.replace(/"/g, '&quot;') + '" data-truncated="' + trunc.replace(/"/g, '&quot;') + '">Read more</button>';
+                                attachWidgetListeners();
+                            });
+                        }
+                    });
+                });
+            }
+
+            render();
+        }
+
+var categories = [
+  { "id": "cat_mvtrrikp", "name": "Product", "color": "#3b82f6" },
+  { "id": "cat_mvtrrikr", "name": "Service", "color": "#10b981" }
+];
+
+var opts = {
+  "layout": "list",
+  "cardStyle": "classic",
+  "columns": 3,
+  "cardsPerSlide": 1,
+  "autoplay": true,
+  "autoplaySpeed": 1000,
+  "showAggregateHeader": true,
+  "showSearch": false,
+  "showFilters": false,
+  "showSourceFilter": false,
+  "showSourceBadge": false,
+  "showDate": true,
+  "showVerifiedBadge": true,
+  "sortBy": "newest",
+  "minRating": 1,
+  "maxCharacters": 200,
+  "showWriteReview": true,
+  "writeReviewUrl": "review.html?product=" + encodeURIComponent(pTitle),
+  "writeReviewLabel": "Write a Review",
+  "animation": "fade",
+  "theme": {
+    "preset": "modern",
+    "primaryColor": "#ff94a8",
+    "starColor": "#ffb7c5",
+    "textColor": "#1e293b",
+    "textSecondary": "#64748b",
+    "backgroundColor": "#fffdf9",
+    "cardBackground": "#ffe5e5",
+    "borderColor": "#e2e8f0",
+    "fontFamily": "'Segoe UI', Tahoma, sans-serif",
+    "borderRadius": "12px"
+  },
+  "widgetDarkMode": false,
+  "darkTheme": {
+    "textColor": "#f1f5f9",
+    "textSecondary": "#94a3b8",
+    "backgroundColor": "#0f172a",
+    "cardBackground": "#1e293b",
+    "borderColor": "#334155"
+  },
+  "maxWidth": "900",
+  "widgetTitle": "",
+  "widgetSubtitle": "",
+  "showBranding": false,
+  "customCSS": ""
+};
+
+var sheetUrl = "https://docs.google.com/spreadsheets/d/1xlxOw0sRAtppo5qMjNLt5xFa9WpQoezF2K7r83FCa1o/gviz/tq?tqx=out:json&sheet=reviews";
+
+var script = document.createElement("script");
+window.google = window.google || {};
+window.google.visualization = window.google.visualization || {};
+window.google.visualization.Query = window.google.visualization.Query || {};
+window.google.visualization.Query.setResponse = function(response) {
+  if (script.parentNode) script.parentNode.removeChild(script);
+  if (!response.table || !response.table.rows) return;
+
+  var reviews = [];
+  var rows = response.table.rows;
+  var currentProductTitle = pTitle || 'Kinetic Color Analogous';
+
+  for (var i = 0; i < rows.length; i++) {
+    var c = rows[i].c;
+    if (!c || !c[0] || !c[0].v) continue;
+    var gs = function(idx) { return c[idx] && c[idx].v != null ? String(c[idx].v) : ""; };
+
+    var reviewProduct = gs(10);
+
+    if (reviewProduct && reviewProduct.trim().toLowerCase() !== currentProductTitle.trim().toLowerCase()) {
+      continue;
+    }
+
+    var rt = parseInt(gs(1)) || 5;
+    if (rt < 1) rt = 1; if (rt > 5) rt = 5;
+    var cn = gs(6), ci = "";
+    if (cn) { for (var j = 0; j < categories.length; j++) { if (categories[j].name.toLowerCase() === cn.toLowerCase()) { ci = categories[j].id; break; } } }
+    var vv = gs(8), fv = gs(9);
+
+    reviews.push({
+      id: "rev_" + i,
+      name: String(c[0].v),
+      rating: rt,
+      text: gs(2),
+      date: parseDateCell(c[3] ? c[3].v : ""),
+      source: gs(4).toLowerCase() || "manual",
+      sourceUrl: gs(5),
+      categoryId: ci,
+      avatar: gs(7),
+      verified: vv === "true" || vv === "TRUE",
+      featured: fv === "true" || fv === "TRUE",
+      visible: true
+    });
+  }
+
+  if (reviews.length > 0) {
+    var totalR = 0;
+    for (var r_i = 0; r_i < reviews.length; r_i++) {
+      totalR += reviews[r_i].rating;
+    }
+    var avgR = totalR / reviews.length;
+    var starsContainer = document.getElementById('productRatingStars');
+    var ratingTextEl = document.getElementById('productRatingText');
+    if (starsContainer && ratingTextEl) {
+      starsContainer.innerHTML = getStarsHTML(avgR, '#ff94a8', 14);
+      ratingTextEl.textContent = avgR.toFixed(1) + ' (' + reviews.length + ' review' + (reviews.length !== 1 ? 's' : '') + ')';
+    }
+  }
+
+  renderWidget(document.getElementById("snf-reviews-showcase"), { reviews: reviews, categories: categories }, opts);
+};
+
+script.src = sheetUrl;
+document.body.appendChild(script);
+
+})();
+</script>
+</body>
+</html>
