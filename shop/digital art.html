@@ -587,16 +587,17 @@
   </div>
 
   <div class="product-grid" id="productGrid">
-    <div class="product-item" data-title="Killua (Fan Art)" data-price="12.00" data-image="../shop/images/Killua.png">
+    <div class="product-item" data-title="Killua" data-price="12.00" data-image="../shop/images/Killua.png">
       <div class="img-box">
-        <a href="preview.html?title=Killua%20(Fan%20Art)&price=12.00&image=..%2Fshop%2Fimages%2FKillua.png"><img src="../shop/images/Killua.png" alt="Killua"></a>
+        <a href="preview.html?title=Killua&price=12.00&image=..%2Fshop%2Fimages%2FKillua.png"><img src="../shop/images/Killua.png" alt="Killua"></a>
         <button class="quick-add-btn"><img src="../shop/images/add.png" alt="add"><span>Add</span></button>
       </div>
-      <a href="preview.html?title=Killua%20(Fan%20Art)&price=12.00&image=..%2Fshop%2Fimages%2FKillua.png" style="text-decoration: none; color: inherit; width: 100%;">
+      <a href="preview.html?title=Killua&price=12.00&image=..%2Fshop%2Fimages%2FKillua.png" style="text-decoration: none; color: inherit; width: 100%;">
         <span class="product-title">Killua (Fan Art)</span>
         <span class="product-price">$12.00</span>
       </a>
     </div>
+
   </div>
 </div>
 
@@ -767,16 +768,8 @@
       }
   }
 
-  const checkoutBtn = document.getElementById('checkoutBtn');
-  checkoutBtn.addEventListener('click', function(e) {
-      e.preventDefault();
-      if (cartItemsList.length === 0) {
-          alert('Your cart is empty.');
-          return;
-      }
-      const cartJson = encodeURIComponent(JSON.stringify(cartItemsList));
-      const stripeLinks = {
-   "Palm Tree": "https://buy.stripe.com/aFa3co6Ge34D0kkcpS3ks0e",
+  const stripeLinks = {
+      "Palm Tree": "https://buy.stripe.com/aFa3co6Ge34D0kkcpS3ks0e",
       "Chef Alien": "https://buy.stripe.com/bJe4gs3u28oXgji1Le3ks0f",
       "Kinetic Color Analogous": "https://buy.stripe.com/5kQeV69SqcFd8QQ3Tm3ks0d",
       "Kinetic Color Monochromatic": "https://buy.stripe.com/9B6aEQ2pY6gPd763Tm3ks0b",
@@ -795,12 +788,12 @@
       "Imperial Duel Playing Cards": "https://buy.stripe.com/9B69AM7KifRp0kk1Le3ks0o",
       "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": "https://buy.stripe.com/5kQcMY6GegVt2ss61u3ks0p",
       "Imperial Duel Playing Cards + Drawer Box": "https://buy.stripe.com/eVq7sE5Ca5cLeba61u3ks0q"
-};
+  };
 
-const fallbackStripeLink = "https://buy.stripe.com/6oU5kw5CabB9aYY4Xq3ks00";
-const CHECKOUT_ENDPOINT = "https://chesca-checkout.chesca-4saint.workers.dev";
-const STRIPE_PRICE_IDS = {
-   "Palm Tree": "price_1UYbY73jtH9qPboeh2frpoR0",
+  const fallbackStripeLink = "https://buy.stripe.com/6oU5kw5CabB9aYY4Xq3ks00";
+  const CHECKOUT_ENDPOINT = "https://chesca-checkout.chesca-4saint.workers.dev";
+  const STRIPE_PRICE_IDS = {
+      "Palm Tree": "price_1UYbY73jtH9qPboeh2frpoR0",
       "Chef Alien": "price_1UYFkk3jtH9qPboehephv6fn",
       "Kinetic Color Analogous": "price_1UYbw93jtH9qPboetnzRBBnd",
       "Kinetic Color Monochromatic": "price_1UYc313jtH9qPboeHF1rUEPN",
@@ -819,57 +812,56 @@ const STRIPE_PRICE_IDS = {
       "Imperial Duel Playing Cards": "price_1UpanO3jtH9qPboeud18XKsb",
       "Imperial Duel Playing Cards Gold Gilded Edition + Drawer Box": "price_1UpapH3jtH9qPboedOse7Os2",
       "Imperial Duel Playing Cards + Drawer Box": "price_1Upar33jtH9qPboedlzbTC6B"
-};
+  };
 
-const checkoutBtn = document.getElementById('checkoutBtn');
-checkoutBtn.addEventListener('click', async function(e) {
-    e.preventDefault();
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  checkoutBtn.addEventListener('click', async function(e) {
+      e.preventDefault();
 
-    if (cartItemsList.length === 0) {
-        alert('Your cart is empty.');
-        return;
-    }
+      if (cartItemsList.length === 0) {
+          alert('Your cart is empty.');
+          return;
+      }
 
-    if (cartItemsList.length === 1) {
-        const onlyItem = cartItemsList[0];
-        window.location.href = stripeLinks[onlyItem.title] || fallbackStripeLink;
-        return;
-    }
+      if (cartItemsList.length === 1) {
+          const onlyItem = cartItemsList[0];
+          window.location.href = stripeLinks[onlyItem.title] || fallbackStripeLink;
+          return;
+      }
 
-    const grouped = new Map();
-    for (const item of cartItemsList) {
-        const qty = Number(item.quantity) || 1;
-        grouped.set(item.title, (grouped.get(item.title) || 0) + qty);
-    }
+      const grouped = new Map();
+      for (const item of cartItemsList) {
+          const qty = Number(item.quantity) || 1;
+          grouped.set(item.title, (grouped.get(item.title) || 0) + qty);
+      }
 
-    const items = [];
-    for (const [title, quantity] of grouped.entries()) {
-        const priceId = STRIPE_PRICE_IDS[title];
-        if (!priceId) {
-            alert(`Missing Stripe Price ID for "${title}".`);
-            return;
-        }
-        items.push({ priceId, quantity });
-    }
+      const items = [];
+      for (const [title, quantity] of grouped.entries()) {
+          const priceId = STRIPE_PRICE_IDS[title];
+          if (!priceId) {
+              alert(`Missing Stripe Price ID for "${title}".`);
+              return;
+          }
+          items.push({ priceId, quantity });
+      }
 
-    const btn = this;
-    const originalHtml = btn.innerHTML;
-    btn.textContent = 'Redirecting...';
+      const btn = this;
+      const originalHtml = btn.innerHTML;
+      btn.textContent = 'Redirecting...';
 
-    try {
-        const res = await fetch(CHECKOUT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.url) throw new Error(data.error || 'Checkout failed');
-        window.location.href = data.url;
-    } catch (err) {
-        alert(err.message);
-        btn.innerHTML = originalHtml;
-    }
-});
+      try {
+          const res = await fetch(CHECKOUT_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ items })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.url) throw new Error(data.error || 'Checkout failed');
+          window.location.href = data.url;
+      } catch (err) {
+          alert(err.message);
+          btn.innerHTML = originalHtml;
+      }
   });
 
   const quickAddBtns = document.querySelectorAll('.quick-add-btn');
