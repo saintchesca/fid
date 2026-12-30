@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads - Chesca Studio</title>
+  <link rel="stylesheet" href="https://use.typekit.net/sef1wwn.css">
+  <style>
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: #fffdf9;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #333333;
+    }
+
+    .page-content-wrapper {
+      flex: 1;
+    }
+
+    header {
+      position: relative;
+      background-color: #fffdf9;
+      height: 80px;
+      z-index: 1000;
+    }
+
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-height: 65px;
+      width: auto;
+    }
+
+    nav {
+      position: absolute;
+      left: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    nav ul {
+      list-style: none;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ff94a8;
+      font-size: 1.05em;
+    }
+
+    nav a:hover {
+      opacity: 0.6;
+    }
+
+    .heading {
+      background-color: #ffe5e5;
+      width: 100%;
+      padding: 55px 7%;
+      box-sizing: border-box;
+      margin-bottom: 40px;
+    }
+
+    .heading h1 {
+      color: #ff94a8;
+      font-family: "Bebas Kai", sans-serif;
+      font-size: 2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    .download-container {
+      max-width: 760px;
+      margin: 0 auto 80px auto;
+      padding: 0 5%;
+    }
+
+    .status-card {
+      background-color: #ffffff;
+      border: 1px solid #f0c2cb;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .status-title {
+      font-family: "Bebas Kai", sans-serif;
+      color: #ff94a8;
+      font-size: 1.8rem;
+      margin: 0 0 10px 0;
+    }
+
+    .status-copy {
+      color: #666666;
+      line-height: 1.5;
+      margin: 0 0 24px 0;
+    }
+
+    .download-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .download-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background-color: #fffdf9;
+      border: 1px solid #ffe5e5;
+    }
+
+    .download-name {
+      font-weight: 600;
+      color: #333333;
+    }
+
+    .download-meta {
+      font-size: 0.85rem;
+      color: #888888;
+      margin-top: 2px;
+    }
+
+    .download-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: #ff94a8;
+      color: #fffdf9;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background-color: #ff7b93;
+    }
+
+    .secondary-link {
+      display: inline-block;
+      margin-top: 22px;
+      color: #ff94a8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      background-color: #ffe5e5;
+      color: #555555;
+      padding: 40px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links li a,
+    .footer-policies-link {
+      text-decoration: none;
+      color: #ff94a8;
+    }
+  </style>
+</head>
+<body>
+<div class="page-content-wrapper">
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="../shop/resume/index.html">PORTFOLIO</a></li>
+        <li><a href="products.html">ALL PRODUCTS</a></li>
+      </ul>
+    </nav>
+    <img src="../shop/images/mylogo.png" alt="Logo" class="header-logo">
+  </header>
+
+  <div class="heading">
+    <h1>YOUR DIGITAL DOWNLOADS</h1>
+  </div>
+
+  <main class="download-container">
+    <section class="status-card" id="downloadCard">
+      <h2 class="status-title" id="statusTitle">Verifying your payment...</h2>
+      <p class="status-copy" id="statusCopy">
+        Hold on a second while we confirm your Stripe checkout session and unlock your files.
+      </p>
+      <div class="download-list" id="downloadList"></div>
+      <a href="products.html" class="secondary-link">&larr; Back to Chesca Studio</a>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p style="margin:0; color:#777;">&copy; 2026 Chesca Studio. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="../shop/resume/contact.html">Contact</a></li>
+  </ul>
+  <a href="policies.html" class="footer-policies-link">Terms and Policies</a>
+</footer>
+
+<script>
+  const WORKER_BASE = "https://chesca-checkout.chesca-4saint.workers.dev";
+
+  async function loadDownloads() {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session_id");
+    const titleEl = document.getElementById("statusTitle");
+    const copyEl = document.getElementById("statusCopy");
+    const listEl = document.getElementById("downloadList");
+
+    if (!sessionId) {
+      titleEl.textContent = "No checkout session found";
+      copyEl.textContent = "If you just completed a Stripe order, check your receipt or contact support with your order details so we can resend your download access.";
+      return;
+    }
+
+    try {
+      const res = await fetch(`${WORKER_BASE}/verify-session?session_id=${encodeURIComponent(sessionId)}`);
+      const data = await res.json();
+
+      if (!res.ok || !data.paid) {
+        titleEl.textContent = "Payment not verified yet";
+        copyEl.textContent = data.error || "We couldn't confirm a completed payment for this session.";
+        return;
+      }
+
+      // Clear local cart after verified purchase
+      localStorage.removeItem("chesca_cart");
+
+      titleEl.textContent = "Thank you for your order!";
+      copyEl.textContent = data.hasPhysicalItems
+        ? "Your digital downloads are ready below. Any physical items in your order will be fulfilled separately."
+        : "Your digital artwork files are unlocked below.";
+
+      if (!Array.isArray(data.files) || data.files.length === 0) {
+        copyEl.textContent = "Payment confirmed! No downloadable digital files were attached to this order.";
+        return;
+      }
+
+      listEl.innerHTML = data.files.map(file => `
+        <div class="download-row">
+          <div>
+            <div class="download-name">${escapeHtml(file.title)}</div>
+            <div class="download-meta">${escapeHtml(file.filename || "High-resolution digital file")}</div>
+          </div>
+          <a class="download-btn" href="${escapeAttr(file.downloadUrl)}" download>Download</a>
+        </div>
+      `).join("");
+    } catch (err) {
+      titleEl.textContent = "Could not verify session";
+      copyEl.textContent = "Something went wrong while checking your order. Please refresh or reach out for help.";
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/"/g, "&quot;");
+  }
+
+  loadDownloads();
+</script>
+</body>
+</html>
