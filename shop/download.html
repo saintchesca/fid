@@ -139,20 +139,53 @@
       margin-top: 2px;
     }
 
-    .download-btn {
-      display: inline-block;
-      padding: 10px 18px;
-      background-color: #ff94a8;
-      color: #fffdf9;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: background-color 0.2s ease;
+    .download-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
-    .download-btn:hover {
-      background-color: #ff7b93;
+    .download-icon-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .download-icon-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .download-icon-btn:focus-visible {
+      outline: 2px solid #ff94a8;
+      outline-offset: 2px;
+    }
+
+    .download-icon-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .download-icon-btn img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .download-state {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ff94a8;
+      min-height: 1em;
     }
 
     .secondary-link {
@@ -203,7 +236,7 @@
   </header>
 
   <div class="heading">
-    <h1>YOUR DIGITAL DOWNLOADS</h1>
+    <h1>DOWNLOADS</h1>
   </div>
 
   <main class="download-container">
@@ -230,6 +263,36 @@
 
 <script>
   const WORKER_BASE = "https://chesca-checkout.chesca-4saint.workers.dev";
+  const DOWNLOAD_ICON_SRC = "../shop/images/download.png";
+
+  async function triggerImageDownload(downloadUrl, filename, btn, stateEl) {
+    btn.disabled = true;
+    stateEl.textContent = "Downloading...";
+
+    try {
+      const res = await fetch(downloadUrl);
+      if (!res.ok) throw new Error("Download failed");
+
+      const blob = await res.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objectUrl;
+      a.download = filename || "download.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(objectUrl);
+
+      stateEl.textContent = "Downloaded";
+      setTimeout(() => {
+        stateEl.textContent = "";
+      }, 2500);
+    } catch (err) {
+      stateEl.textContent = "Tap icon to retry";
+    } finally {
+      btn.disabled = false;
+    }
+  }
 
   async function loadDownloads() {
     const params = new URLSearchParams(window.location.search);
@@ -259,37 +322,59 @@
 
       titleEl.textContent = "Thank you for your order!";
       copyEl.textContent = data.hasPhysicalItems
-        ? "Your digital downloads are ready below. Any physical items in your order will be fulfilled separately."
-        : "Your digital artwork files are unlocked below.";
+        ? "Click the download icon to save your digital files. Any physical items in your order will be fulfilled separately."
+        : "Click the download icon to save your digital artwork files.";
 
       if (!Array.isArray(data.files) || data.files.length === 0) {
         copyEl.textContent = "Payment confirmed! No downloadable digital files were attached to this order.";
         return;
       }
 
-      listEl.innerHTML = data.files.map(file => `
-        <div class="download-row">
-          <div>
-            <div class="download-name">${escapeHtml(file.title)}</div>
-            <div class="download-meta">${escapeHtml(file.filename || "High-resolution digital file")}</div>
-          </div>
-          <a class="download-btn" href="${escapeAttr(file.downloadUrl)}" download>Download</a>
-        </div>
-      `).join("");
+      listEl.innerHTML = "";
+      data.files.forEach(file => {
+        const row = document.createElement("div");
+        row.className = "download-row";
+
+        const info = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "download-name";
+        name.textContent = file.title || "Digital Download";
+
+        const meta = document.createElement("div");
+        meta.className = "download-meta";
+        meta.textContent = file.filename || "High-resolution digital file";
+
+        info.append(name, meta);
+
+        const actionWrap = document.createElement("div");
+        actionWrap.className = "download-action";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "download-icon-btn";
+        btn.setAttribute("aria-label", `Download ${file.title || file.filename || "image"}`);
+        btn.title = `Download ${file.filename || "image"}`;
+
+        const img = document.createElement("img");
+        img.src = DOWNLOAD_ICON_SRC;
+        img.alt = "Download";
+        btn.appendChild(img);
+
+        const stateEl = document.createElement("span");
+        stateEl.className = "download-state";
+
+        btn.addEventListener("click", () => {
+          triggerImageDownload(file.downloadUrl, file.filename, btn, stateEl);
+        });
+
+        actionWrap.append(btn, stateEl);
+        row.append(info, actionWrap);
+        listEl.appendChild(row);
+      });
     } catch (err) {
       titleEl.textContent = "Could not verify session";
       copyEl.textContent = "Something went wrong while checking your order. Please refresh or reach out for help.";
     }
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-  }
-
-  function escapeAttr(str) {
-    return String(str).replace(/"/g, "&quot;");
   }
 
   loadDownloads();
